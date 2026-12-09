@@ -151,7 +151,9 @@ export function ClosingCta({
 }
 
 export function Footer() {
-  const townPages = site.towns.filter((t) => t.page);
+  /* Eleven towns have pages now. The footer names the nearest few and
+   * leaves the rest to the service area page. */
+  const townPages = site.towns.filter((t) => t.page).slice(0, 4);
 
   return (
     <footer className="border-t border-rule bg-mist/65">

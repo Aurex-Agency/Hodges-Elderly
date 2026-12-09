@@ -29,16 +29,20 @@ const BANNED = [
   /long-term care insurance/i,
   /transportation/i,
   /\brides?\b/i,
-  /veteran/i,
   /private[- ]pay/i,
   /hourly rate/i,
   /our rates/i,
   /\bseven\b/i,
 ];
 /* A dollar figure anywhere is treated as a price, except in the waiver
- * guide, where the figures are Medicaid's own eligibility limits. */
+ * guide and the VA guide, where the figures are the programs' own limits
+ * and benefit amounts. */
 const PRICE = /\$\s?\d[\d,]{1,}/;
-const PRICE_EXEMPT = ["/guides/elderly-and-disabled-waiver-north-mississippi"];
+const PRICE_EXEMPT = [
+  "/guides/elderly-and-disabled-waiver-north-mississippi",
+  // VA pension amounts, not prices.
+  "/guides/va-aid-and-attendance-for-in-home-care",
+];
 
 const COUNTIES = [
   "Alcorn", "Benton", "Calhoun", "Chickasaw", "Itawamba", "Lafayette", "Lee",
@@ -53,9 +57,7 @@ const RETIRED = {
   "/services/supervised-living": "/services",
   "/services/behavioral-supervised-living": "/services",
   "/services/behavior-support": "/services",
-  "/guides/home-health-vs-in-home-care": "/guides",
   "/guides/what-in-home-care-costs-in-mississippi": "/paying-for-care",
-  "/guides/va-aid-and-attendance-for-in-home-care": "/paying-for-care",
 };
 
 /* The raw HTML is searched as it is, tags and all, so that meta content,

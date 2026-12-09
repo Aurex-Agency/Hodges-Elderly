@@ -103,6 +103,17 @@ export default function PayingForCare() {
                 If we are not the right agency for your situation, we will say
                 so.
               </p>
+              <p>
+                If there is military service in the family, there may also be
+                a VA benefit worth asking about. Our guide to{" "}
+                <Link
+                  href="/guides/va-aid-and-attendance-for-in-home-care"
+                  className={linkClass}
+                >
+                  VA Aid and Attendance
+                </Link>{" "}
+                explains who qualifies and who files the claim for free.
+              </p>
               <div>
                 <CallButton />
               </div>

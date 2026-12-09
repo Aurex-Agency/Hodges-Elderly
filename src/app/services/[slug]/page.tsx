@@ -70,6 +70,15 @@ export default async function ServicePage({
     },
     {
       "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: service.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: site.url },
@@ -180,7 +189,34 @@ export default async function ServicePage({
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
+        <section className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+          <h2 className="text-[2.1rem]">
+            Questions about {service.name.toLowerCase()}
+          </h2>
+          <dl className="mt-10 space-y-10">
+            {service.faqs.map((f) => (
+              <div key={f.q}>
+                <dt className="font-display text-[1.5rem] font-semibold leading-snug text-ink">
+                  {f.q}
+                </dt>
+                <dd className="mt-3 text-xl leading-relaxed text-ink-soft">
+                  {f.a}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-10">
+            <Link
+              href="/answers"
+              className="text-xl font-semibold text-pink underline decoration-pink-soft decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-pink"
+            >
+              More questions families ask
+            </Link>
+          </p>
+        </section>
+
+        <section className="border-t border-rule bg-mist/65">
+          <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
           <h2 className="text-[1.7rem]">Other things we help with</h2>
           <ul className="mt-6 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((o) => (
@@ -194,6 +230,7 @@ export default async function ServicePage({
               </li>
             ))}
           </ul>
+          </div>
         </section>
 
         <ClosingCta />
