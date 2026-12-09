@@ -58,17 +58,17 @@ const RETIRED = {
   "/guides/va-aid-and-attendance-for-in-home-care": "/paying-for-care",
 };
 
-/* Next streams its RSC payload into the page as escaped script text, so
- * the same sentence appears twice. Strip tags but keep attribute text
- * (meta content, alt) by only removing the angle-bracket syntax. */
+/* The raw HTML is searched as it is, tags and all, so that meta content,
+ * alt text and JSON-LD are covered. Only the noise is removed. */
 const textOf = (html) =>
   html
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     // Framework reference tokens such as "$1" and "$undefined" in the
     // streamed payload are not prices.
     .replace(/\$(undefined|L?[0-9a-f]+\b|@)/g, " ")
-    .replace(/&amp;/g, "&")
+    // Ampersand last, so "&amp;rsquo;" is not decoded twice.
     .replace(/&#x27;|&rsquo;/g, "'")
+    .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ");
 
 const xml = await (await fetch(`${BASE}/sitemap.xml`)).text();
