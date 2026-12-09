@@ -159,8 +159,11 @@ export function KeyNumbers({ children }: { children: React.ReactNode }) {
  * that "trust me" is not good enough. */
 export function Sources({
   items,
+  checked,
 }: {
   items: { label: string; href: string }[];
+  /** ISO date the guide's facts were last checked: its `updated` date. */
+  checked: string;
 }) {
   return (
     <section className="mt-20 border-t border-rule pt-10">
@@ -181,9 +184,9 @@ export function Sources({
         ))}
       </ul>
       <p className="mt-6 text-base text-ink-faint">
-        Benefit rules and rates change. Figures were checked on{" "}
-        {formatGuideDate("2026-08-25")}. Always confirm current numbers with
-        the agency that administers the program.
+        Rules and figures change. These were checked on{" "}
+        {formatGuideDate(checked)}. Always confirm anything
+        that matters with the agency or organization named.
       </p>
     </section>
   );
@@ -313,7 +316,7 @@ export function GuideShell({
         <article className="mx-auto max-w-3xl px-6 py-14 sm:py-20">
           {children}
 
-          <Sources items={sources} />
+          <Sources items={sources} checked={guide.updated} />
 
           <Reveal className="mt-16 rounded-panel border-2 border-[var(--accent)] bg-[var(--accent-wash)] p-8 sm:p-10">
             <h2 className="text-[1.8rem]">

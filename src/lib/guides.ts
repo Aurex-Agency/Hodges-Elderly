@@ -104,6 +104,74 @@ export const guides: Guide[] = [
       { label: "Contact us", href: "/contact" },
     ],
   },
+  {
+    slug: "caregiver-burnout-and-when-to-get-respite",
+    title: "Caregiver burnout, and when it is time to get respite",
+    metaTitle: "Caregiver Burnout and When to Get Respite Care",
+    description:
+      "The early signs of caregiver burnout, why it matters for the person you care for, and how a few regular hours of in-home respite can help.",
+    dek: "If you have become the one doing all of it, your own health is part of the care plan. Here is how to tell when you are running out of room, and what a few regular hours of help can change.",
+    category: "Caring at home",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 7,
+    question:
+      "How do I know if I have caregiver burnout, and how do I get respite care?",
+    accent: "wine",
+    related: [
+      { label: "In-home respite for family", href: "/services/respite-for-family" },
+      {
+        label: "Applying for the Elderly and Disabled Waiver",
+        href: "/guides/elderly-and-disabled-waiver-north-mississippi",
+      },
+      {
+        label: "Signs a parent needs help at home",
+        href: "/guides/signs-a-parent-needs-help-at-home",
+      },
+    ],
+  },
+  {
+    slug: "making-a-home-safer-after-a-fall",
+    title: "Making a home safer after a fall, room by room",
+    metaTitle: "Making a Home Safer After a Fall: Room by Room",
+    description:
+      "A room-by-room checklist for an older person's home after a fall: floors, lighting, bathroom, stairs, footwear, nights, and when to tell the doctor.",
+    dek: "A fall, or a near miss, is a warning as much as an accident. Most of what makes a house safer is small, and a good part of it can be done tonight.",
+    category: "Caring at home",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 7,
+    question: "How do I make my elderly parent's home safer after a fall?",
+    accent: "spruce",
+    related: [
+      { label: "Personal care at home", href: "/services/personal-care" },
+      { label: "Meals and homemaking", href: "/services/meals-and-homemaking" },
+      {
+        label: "Signs a parent needs help at home",
+        href: "/guides/signs-a-parent-needs-help-at-home",
+      },
+    ],
+  },
+  {
+    slug: "coming-home-from-the-hospital",
+    title: "When a parent comes home from the hospital: the first week",
+    metaTitle: "When a Parent Comes Home From the Hospital",
+    description:
+      "What to sort out before discharge and in the first week home: questions to ask, the house, food, nights, medication lists, and warning signs.",
+    dek: "Being told she is going home tomorrow is good news, and it is also the start of the hardest week. Here is what to ask before discharge and what to have ready at the house.",
+    category: "Caring at home",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 8,
+    question:
+      "What do I need to do when my elderly parent comes home from the hospital?",
+    accent: "ochre",
+    related: [
+      { label: "Personal care at home", href: "/services/personal-care" },
+      { label: "In-home respite for family", href: "/services/respite-for-family" },
+      { label: "Paying for care with Medicaid", href: "/paying-for-care" },
+    ],
+  },
 ];
 
 export const guideBySlug = (slug: string) => guides.find((g) => g.slug === slug);
