@@ -239,6 +239,74 @@ export const guides: Guide[] = [
       { label: "How care starts with us", href: "/contact" },
     ],
   },
+  {
+    slug: "how-to-choose-an-in-home-care-agency",
+    title: "What to ask an in-home care agency before you agree to anything",
+    metaTitle: "How to Choose an In-Home Care Agency: What to Ask",
+    description:
+      "The questions to ask any in-home care agency in North Mississippi before you say yes, and what good and bad answers sound like.",
+    dek: "You find out how an agency really works on the morning nobody shows up. These questions get you most of that answer before you agree to anything.",
+    category: "Getting started",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 7,
+    question: "How do I choose an in-home care agency for my parent?",
+    accent: "spruce",
+    related: [
+      { label: "Common questions, answered", href: "/answers" },
+      {
+        label: "Applying for the Elderly and Disabled Waiver",
+        href: "/guides/elderly-and-disabled-waiver-north-mississippi",
+      },
+      { label: "How care starts with us", href: "/contact" },
+    ],
+  },
+  {
+    slug: "how-to-talk-to-a-parent-about-accepting-help",
+    title:
+      "How to talk to a parent about accepting help when they say they are fine",
+    metaTitle: "How to Talk to a Parent About Accepting Help",
+    description:
+      "Timing, wording that works and wording that backfires, starting small, and what to do when a parent says no to help at home.",
+    dek: "The first answer is almost always that they are fine. Here is how to raise it in a way that leaves the door open, and how to tell when you cannot wait.",
+    category: "Knowing when",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 6,
+    question: "How do I convince my elderly parent to accept help at home?",
+    accent: "ochre",
+    related: [
+      {
+        label: "Signs a parent needs help at home",
+        href: "/guides/signs-a-parent-needs-help-at-home",
+      },
+      { label: "Meals and homemaking", href: "/services/meals-and-homemaking" },
+      {
+        label: "What to ask an in-home care agency",
+        href: "/guides/how-to-choose-an-in-home-care-agency",
+      },
+    ],
+  },
+  {
+    slug: "caring-for-an-adult-with-a-physical-disability-at-home",
+    title: "Caring for an adult with a physical disability at home",
+    metaTitle: "Caring for an Adult With a Physical Disability",
+    description:
+      "What daily help at home looks like, setting up the house, keeping them in charge, and how Mississippi's waiver covers adults from 21.",
+    dek: "Most advice about care at home assumes the person is eighty. This is for the families of adults who are not, including how Medicaid can pay for help at any age from 21.",
+    category: "Caring at home",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 7,
+    question:
+      "Can a disabled adult under 65 get in-home care through Medicaid in Mississippi?",
+    accent: "wine",
+    related: [
+      { label: "Personal care at home", href: "/services/personal-care" },
+      { label: "Respite for family", href: "/services/respite-for-family" },
+      { label: "Paying for care with Medicaid", href: "/paying-for-care" },
+    ],
+  },
 ];
 
 export const guideBySlug = (slug: string) => guides.find((g) => g.slug === slug);
