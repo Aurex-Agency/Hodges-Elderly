@@ -273,6 +273,7 @@ export function Footer() {
           </p>
           <p className="text-base text-ink-faint">
             Non-medical care. Not a home health or hospice provider.
+            Photographs are illustrative.
           </p>
         </div>
       </div>

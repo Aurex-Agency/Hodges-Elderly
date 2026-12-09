@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Magnolia from "@/components/Magnolia";
 import BloomingMagnolia from "@/components/motion/BloomingMagnolia";
@@ -10,6 +11,8 @@ import ServicesExplorer from "@/components/ServicesExplorer";
 import { CallButton, ClosingCta, Footer, Header } from "@/components/chrome";
 import { guides } from "@/lib/guides";
 import {
+  PHOTOS,
+  PHOTO_SIZE,
   WHO_WE_SERVE,
   countyCount,
   countyCountWord,
@@ -43,7 +46,7 @@ export default function Home() {
           </div>
           <HeroBloom className="pointer-events-none absolute -right-44 -top-20 hidden h-[54rem] w-[54rem] opacity-[0.88] lg:block" />
 
-          <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pb-40 lg:pt-28">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-14 sm:pb-28 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pb-32 lg:pt-24">
             <RevealGroup className="max-w-2xl" stagger={0.09}>
               <RevealItem>
                 <p className="flex items-center gap-3 text-base font-bold uppercase tracking-[0.18em] text-green">
@@ -86,6 +89,19 @@ export default function Home() {
                 </p>
               </RevealItem>
             </RevealGroup>
+
+            {/* The first thing on the page, so it loads eagerly. The bloom
+                stays behind it and shows around the edges. */}
+            <Reveal delay={0.15}>
+              <Image
+                src={PHOTOS.hero.src}
+                alt={PHOTOS.hero.alt}
+                {...PHOTO_SIZE}
+                priority
+                sizes="(min-width: 1024px) 34rem, 100vw"
+                className="aspect-[4/3] w-full rounded-panel border border-rule object-cover shadow-[0_24px_60px_-28px_rgba(20,50,40,0.45)]"
+              />
+            </Reveal>
           </div>
         </section>
 
@@ -122,14 +138,25 @@ export default function Home() {
         {/* Who we work with, and how it is paid for. */}
         <section className="border-y border-rule bg-mist/65">
           <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28 lg:py-32">
-            <Reveal className="max-w-3xl">
-              <h2 className="text-4xl lg:text-5xl">Who we work with</h2>
-              <p className="mt-5 text-2xl text-ink-soft">
-                Elderly and disabled adults who want to stay in their own
-                home, and the families who have been holding things together
-                for them.
-              </p>
-            </Reveal>
+            <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
+              <Reveal>
+                <h2 className="text-4xl lg:text-5xl">Who we work with</h2>
+                <p className="mt-5 text-2xl text-ink-soft">
+                  Elderly and disabled adults who want to stay in their own
+                  home, and the families who have been holding things
+                  together for them.
+                </p>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <Image
+                  src={PHOTOS.whoWeServe.src}
+                  alt={PHOTOS.whoWeServe.alt}
+                  {...PHOTO_SIZE}
+                  sizes="(min-width: 1024px) 34rem, 100vw"
+                  className="aspect-[3/2] w-full rounded-panel border border-rule object-cover"
+                />
+              </Reveal>
+            </div>
 
             <RevealGroup as="ul" className="mt-14 grid gap-8 sm:grid-cols-2" stagger={0.07}>
               {WHO_WE_SERVE.map((w) => (

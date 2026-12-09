@@ -133,6 +133,29 @@ export const howItStarts = [
   },
 ];
 
+/* Photography.
+ *
+ * The client asked for caregiver photos and cannot supply her own, so
+ * these are generated images, made 2026-12-09. They illustrate the kind of
+ * care described on the page. They do NOT show her staff, her clients, or
+ * anyone's actual home, and nothing on the site may say or imply that they
+ * do: no captions naming people, and none on the About page next to her
+ * story. The footer carries a line saying so. If she ever supplies real
+ * photographs, they replace these.
+ *
+ * All are 1600 x 1062. */
+export const PHOTO_SIZE = { width: 1600, height: 1062 } as const;
+export const PHOTOS = {
+  hero: {
+    src: "/photos/coffee-at-the-kitchen-table.jpg",
+    alt: "A caregiver and an older woman laugh together over coffee at a kitchen table.",
+  },
+  whoWeServe: {
+    src: "/photos/iced-tea-by-the-window.jpg",
+    alt: "A caregiver hands a glass of iced tea to a man who uses a wheelchair, sitting by his living room window.",
+  },
+} as const;
+
 export const countyNames = site.counties.map((c) => c.name);
 export const countyCount = site.counties.length;
 /* Spelled out, because the count appears mid-sentence all over the site.
@@ -157,6 +180,7 @@ export const NAV = [
 export const services = [
   {
     slug: "personal-care",
+    photo: { src: "/photos/help-standing-with-a-walker.jpg", alt: "A caregiver steadies an older man by the arm as he stands up from his armchair with a walker." },
     accent: "pink",
     name: "Personal care",
     blurb:
@@ -175,6 +199,7 @@ export const services = [
   },
   {
     slug: "companion-care",
+    photo: { src: "/photos/cards-on-the-porch.jpg", alt: "An older man laughs over a hand of cards with a caregiver on a screened porch." },
     accent: "ochre",
     name: "Companion care",
     blurb:
@@ -193,6 +218,7 @@ export const services = [
   },
   {
     slug: "meals-and-homemaking",
+    photo: { src: "/photos/cooking-together.jpg", alt: "A caregiver stirs a pot on the stove and smiles at an older woman shelling peas at the kitchen table." },
     accent: "clay",
     name: "Meals and homemaking",
     blurb:
@@ -210,6 +236,7 @@ export const services = [
   },
   {
     slug: "respite-for-family",
+    photo: { src: "/photos/reading-aloud.jpg", alt: "A caregiver reads aloud to an older woman resting in a recliner under a crocheted blanket." },
     accent: "wine",
     name: "In-home respite",
     blurb:

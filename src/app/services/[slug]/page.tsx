@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ServiceIllustration from "@/components/ServiceIllustration";
 import { ClosingCta, Footer, Header, PageHero } from "@/components/chrome";
-import { services, site, countyCountWord } from "@/lib/site";
+import { PHOTO_SIZE, services, site, countyCountWord } from "@/lib/site";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -105,10 +105,13 @@ export default async function ServicePage({
         >
           <div className="grid gap-16 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <ServiceIllustration
-                slug={service.slug}
-                accent={service.accent}
-                className="mb-8 h-32 w-32"
+              <Image
+                src={service.photo.src}
+                alt={service.photo.alt}
+                {...PHOTO_SIZE}
+                priority
+                sizes="(min-width: 1024px) 36rem, 100vw"
+                className="mb-10 aspect-[3/2] w-full rounded-panel border border-rule object-cover"
               />
               <h2 className="text-[2.1rem]">Who this is for</h2>
               <p className="mt-5 text-2xl leading-relaxed text-ink-soft">
