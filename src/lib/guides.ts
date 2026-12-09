@@ -172,6 +172,73 @@ export const guides: Guide[] = [
       { label: "Paying for care with Medicaid", href: "/paying-for-care" },
     ],
   },
+  {
+    slug: "what-to-have-ready-for-the-medicaid-waiver-assessment",
+    title: "What to have ready for the Medicaid waiver assessment",
+    metaTitle: "What to Have Ready for the Waiver Assessment",
+    description:
+      "What to gather before Mississippi's Elderly and Disabled Waiver assessment, who should be in the room, and how to describe an ordinary day.",
+    dek: "The assessment is an hour at the kitchen table, and families often undersell what is really going on. Here is what to gather, who should be there, and how to describe an ordinary day.",
+    category: "Paying for care",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 7,
+    question:
+      "What do I need for the Mississippi Elderly and Disabled Waiver assessment?",
+    accent: "spruce",
+    related: [
+      {
+        label: "How to apply for the Elderly and Disabled Waiver",
+        href: "/guides/elderly-and-disabled-waiver-north-mississippi",
+      },
+      { label: "Paying for care with Medicaid", href: "/paying-for-care" },
+      { label: "Personal care at home", href: "/services/personal-care" },
+    ],
+  },
+  {
+    slug: "in-home-care-or-a-nursing-home",
+    title: "In-home care or a nursing home: how to think it through",
+    metaTitle: "In-Home Care or a Nursing Home: How to Decide",
+    description:
+      "What care at home and a nursing home each provide, the signs home is still workable, the signs it is not, and how Mississippi Medicaid can help.",
+    dek: "It is rarely one big decision. It is a question you keep asking: can what your parent needs today be met in their own house, with the help that is actually available?",
+    category: "Knowing when",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 6,
+    question: "Should my parent have care at home or move to a nursing home?",
+    accent: "wine",
+    related: [
+      {
+        label: "How to apply for the Elderly and Disabled Waiver",
+        href: "/guides/elderly-and-disabled-waiver-north-mississippi",
+      },
+      {
+        label: "Signs a parent needs help at home",
+        href: "/guides/signs-a-parent-needs-help-at-home",
+      },
+      { label: "Respite for family", href: "/services/respite-for-family" },
+    ],
+  },
+  {
+    slug: "home-health-vs-in-home-care",
+    title: "Home health and in-home care are not the same thing",
+    metaTitle: "Home Health vs In-Home Care: The Difference",
+    description:
+      "Home health is medical care ordered by a doctor. In-home care is everyday help with bathing, meals, and the house. How to tell which you need.",
+    dek: "One is nurses and therapists, sent on a doctor's order. The other is everyday help with bathing, meals, and the house. Many families need both, and calling the wrong one wastes time.",
+    category: "Getting started",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 6,
+    question: "What is the difference between home health and in-home care?",
+    accent: "ochre",
+    related: [
+      { label: "Personal care at home", href: "/services/personal-care" },
+      { label: "Common questions, answered", href: "/answers" },
+      { label: "How care starts with us", href: "/contact" },
+    ],
+  },
 ];
 
 export const guideBySlug = (slug: string) => guides.find((g) => g.slug === slug);
