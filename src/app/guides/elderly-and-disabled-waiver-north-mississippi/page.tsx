@@ -57,8 +57,8 @@ export default function Page() {
       </Lead>
 
       <P>
-        Here is the whole thing in one place, including the local office that
-        handles it for {countyNames.slice(0, -1).join(", ")}, and{" "}
+        Here is the whole thing in one place, including the local offices that
+        handle it for {countyNames.slice(0, -1).join(", ")}, and{" "}
         {countyNames.at(-1)} counties.
       </P>
 
@@ -115,8 +115,7 @@ export default function Page() {
       <P>
         The applicant must be at least 21. The waiver covers older adults and
         adults with physical disabilities alike. Children and young adults
-        under 21, and adults with intellectual and developmental disabilities,
-        are served by different waivers.
+        under 21 are served by different programs.
       </P>
 
       <H3>The financial gate</H3>
@@ -167,22 +166,27 @@ export default function Page() {
       <P>
         This is the part that is genuinely hard to find. Mississippi Medicaid
         sets the rules, but the day-to-day case management is handled by
-        regional Planning and Development Districts. For this corner of the
-        state that is{" "}
-        <A href="https://trpdd.com/medicaid-waiver/">
-          Three Rivers Planning and Development District
-        </A>
-        , whose waiver program covers Calhoun, Chickasaw, Itawamba, Lafayette,
-        Lee, Monroe, Pontotoc, and Union counties.
+        regional Planning and Development Districts. The counties we serve
+        are split between two of them, so which office you call depends on
+        where the person lives.
       </P>
 
-      <P>
-        Every one of the seven counties we serve sits inside that list. If you
-        live in {countyNames.slice(0, -1).join(", ")}, or {countyNames.at(-1)}{" "}
-        county, Three Rivers is your case management office.
-      </P>
+      <UL>
+        <LI>
+          <A href="https://trpdd.com/medicaid-waiver/">
+            Three Rivers Planning and Development District
+          </A>
+          , based in Pontotoc, covers Calhoun, Chickasaw, Itawamba, Lafayette,
+          Lee, Monroe, Pontotoc, and Union counties.
+        </LI>
+        <LI>
+          Northeast Mississippi Planning and Development District, based in
+          Booneville, covers Alcorn, Benton, Marshall, Prentiss, and Tippah
+          counties.
+        </LI>
+      </UL>
 
-      <Callout title="Two numbers worth writing down">
+      <Callout title="Three numbers worth writing down">
         <P>
           Three Rivers Planning and Development District, waiver program:{" "}
           <strong className="font-bold text-ink">662-489-2415</strong>, or
@@ -190,23 +194,30 @@ export default function Page() {
           <strong className="font-bold text-ink">1-877-489-6911</strong>.
         </P>
         <P>
+          Northeast Mississippi Planning and Development District, main
+          office:{" "}
+          <strong className="font-bold text-ink">662-728-6248</strong>. Ask
+          for the Medicaid waiver program.
+        </P>
+        <P>
           Mississippi Access to Care, the statewide help line for long-term
           care questions and waiver screening:{" "}
-          <strong className="font-bold text-ink">1-844-822-4622</strong>.
+          <strong className="font-bold text-ink">1-844-822-4622</strong>. If
+          you are not sure which district you fall under, start here.
         </P>
       </Callout>
 
       <H2>How to actually start</H2>
 
       <Steps>
-        <Step n={1} title="Call Mississippi Access to Care or Three Rivers">
+        <Step n={1} title="Call Mississippi Access to Care or your district office">
           <P>
-            Either number above will get you to someone who can screen the
+            Any number above will get you to someone who can screen the
             situation and tell you whether the waiver is the right program to
             pursue. Mississippi Access to Care exists specifically to give
             unbiased information about long-term care options, and it is free.
-            Have the person&rsquo;s date of birth, Medicaid or Medicare
-            numbers if they have them, and a rough picture of their income to
+            Have the person&rsquo;s date of birth, their Medicaid
+            number if they have one, and a rough picture of their income to
             hand.
           </P>
         </Step>
@@ -262,35 +273,28 @@ export default function Page() {
 
       <P>
         That gap is the real problem for most families, because the reason
-        they started the application is that something is already unsafe. A
-        few hours a week of private-pay care during the wait is a common
-        bridge, and it is usually a much smaller number than people expect.
-        Our guide on{" "}
-        <A href="/guides/what-in-home-care-costs-in-mississippi">
-          what in-home care costs in Mississippi
-        </A>{" "}
-        has the real ranges.
+        they started the application is that something is already unsafe.
+        Start the Medicaid side as early as you can, and tell the case
+        worker plainly what is happening at home now, not what you expect
+        in six months.
       </P>
 
       <H2>A common mix-up worth clearing up</H2>
 
       <P>
-        The E and D Waiver is not the only waiver Mississippi runs. There is a
-        separate Independent Living waiver, a Traumatic Brain Injury and
-        Spinal Cord Injury waiver, an Assisted Living waiver, and an
-        Intellectual Disabilities and Developmental Disabilities waiver. If
-        the person you are caring for has an intellectual or developmental
-        disability, the ID and DD waiver is very likely the one you want, not
-        this one. Mississippi Access to Care can point you at the right one in
+        The E and D Waiver is not the only waiver Mississippi runs. There is
+        also a separate Independent Living waiver, a Traumatic Brain Injury
+        and Spinal Cord Injury waiver, and an Assisted Living waiver, among
+        others. Mississippi Access to Care can point you at the right one in
         a single phone call.
       </P>
 
       <Callout title="Where we fit">
         <P>
-          {site.name} provides non-medical in-home care in these counties.
-          Whether the waiver ends up paying, or the family does, or some
-          combination, the practical question is the same one: who is going to
-          be in the house, and when. Call {site.phone} and we will talk
+          {site.name} provides non-medical in-home care in these counties
+          through the Elderly and Disabled Waiver. Once the plan of care is
+          in place, the practical question is who is going to be in the
+          house, and when. Call {site.phone} and we will talk
           through what the days actually look like.
         </P>
       </Callout>
@@ -299,7 +303,7 @@ export default function Page() {
         Eligibility for the Elderly and Disabled Waiver is determined by the
         Mississippi Division of Medicaid, not by a care agency. Income and
         asset limits change annually. Confirm current figures with Medicaid or
-        with Three Rivers before making any decision based on them.
+        with your district office before making any decision based on them.
       </NotAdvice>
     </GuideShell>
   );

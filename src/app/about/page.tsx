@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About Aaliyah Hodges",
   description:
-    "Aaliyah Hodges founded the agency after caring for her grandmother through bone cancer, and eight years supporting adults with IDD and mental illness.",
+    "Aaliyah Hodges founded the agency after caring for her grandmother through bone cancer, and eight years as a caregiver before opening her own.",
   alternates: { canonical: "/about" },
 };
 
@@ -38,10 +38,8 @@ export default function About() {
               when I realized caring for people was my passion.&rdquo;
             </blockquote>
             <p>
-              She went on to spend eight years supporting adults with
-              intellectual and developmental disabilities and with serious
-              mental illness. That is difficult, specialized work, and it is
-              where she learned that consistency matters more than almost
+              She went on to spend eight years as a caregiver. It is where she
+              learned that consistency matters more than almost
               anything else. The same familiar face showing up on schedule is
               itself a form of care.
             </p>

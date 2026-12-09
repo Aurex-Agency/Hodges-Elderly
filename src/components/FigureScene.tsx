@@ -14,7 +14,7 @@ import { BACK_WHORL, PETAL } from "./Magnolia";
  * Faces are deliberately left blank and skin is drawn in the brand wash
  * rather than any flesh tone. These read as "a family", not "this family",
  * which is both honest and appropriate for a business serving everyone in
- * seven counties. */
+ * the counties she covers. */
 
 const EASE = [0.22, 0.61, 0.36, 1] as const;
 

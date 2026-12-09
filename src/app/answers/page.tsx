@@ -6,7 +6,7 @@ import { faqs, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Answers for Families",
   description:
-    "Straight answers on how fast we can start, who comes into the home, what it costs, and what Medicaid and Medicare cover.",
+    "Straight answers on how fast we can start, who comes into the home, and how Medicaid pays for care.",
   alternates: { canonical: "/answers" },
 };
 
@@ -78,24 +78,17 @@ export default function Answers() {
               </Link>
               , which go through{" "}
               <Link
-                href="/guides/what-in-home-care-costs-in-mississippi"
-                className="font-semibold text-pink underline decoration-pink-soft decoration-2 underline-offset-4"
-              >
-                what care costs in Mississippi
-              </Link>
-              ,{" "}
-              <Link
                 href="/guides/elderly-and-disabled-waiver-north-mississippi"
                 className="font-semibold text-pink underline decoration-pink-soft decoration-2 underline-offset-4"
               >
-                the Medicaid waiver
-              </Link>
-              , and{" "}
+                how to apply for the Medicaid waiver
+              </Link>{" "}
+              and{" "}
               <Link
-                href="/guides/home-health-vs-in-home-care"
+                href="/guides/signs-a-parent-needs-help-at-home"
                 className="font-semibold text-pink underline decoration-pink-soft decoration-2 underline-offset-4"
               >
-                what Medicare does and does not pay for
+                the signs a parent needs help at home
               </Link>
               .
             </p>

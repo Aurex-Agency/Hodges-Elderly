@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CallButton, ClosingCta, Footer, Header, PageHero } from "@/components/chrome";
-import { services, site } from "@/lib/site";
+import { countyCountWord, services, site } from "@/lib/site";
 
 const townPages = site.towns.filter((t) => t.page);
 
@@ -15,7 +15,7 @@ const TOWN_COPY: Record<string, { intro: string; local: string }> = {
     intro:
       "Tupelo is where the agency is based, so it is where we can respond fastest, including on short notice.",
     local:
-      "As the largest city in the region, Tupelo is also where most families in the surrounding counties come for medical appointments. If your mother lives here, or comes here regularly for care, we can build the schedule around those trips rather than around ours.",
+      "As the largest city in the region, Tupelo is also where most families in the surrounding counties come for medical appointments. If your mother lives here, we can build the schedule around the days she has somewhere to be, so she is up, dressed, and ready when her lift arrives.",
   },
   "new-albany": {
     intro:
@@ -200,7 +200,7 @@ export default async function TownPage({
                 href="/service-area"
                 className="text-xl text-ink-soft underline decoration-rule decoration-2 underline-offset-4 transition-colors duration-200 hover:text-pink hover:decoration-pink-soft"
               >
-                All seven counties
+                All {countyCountWord} counties
               </Link>
             </li>
           </ul>

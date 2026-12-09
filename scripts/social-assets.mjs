@@ -167,7 +167,7 @@ async function card(path, opts, fontSize) {
 
 const HOME = {
   heading: "You can&rsquo;t be there<br>every day.<span>We can.</span>",
-  kicker: "In-home care for aging parents across Lee, Pontotoc, Union, Chickasaw, Monroe, Lafayette and Itawamba counties.",
+  kicker: "In-home care for elderly and disabled adults across thirteen counties in North Mississippi.",
   eyebrow: "",
 };
 await card("src/app/opengraph-image.jpg", HOME);

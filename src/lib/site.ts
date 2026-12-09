@@ -53,14 +53,22 @@ export const site = {
    * has to be exact and it has to have no trailing slash. */
   url: "https://hodgeselderlyanddisable.com",
 
+  /* The thirteen counties the client listed by text on 2026-12-09, in the
+   * order she gave them. */
   counties: [
-    { name: "Lee", accent: "green", href: "/in-home-care/tupelo" },
-    { name: "Pontotoc", accent: "pink", href: "/in-home-care/pontotoc" },
-    { name: "Union", accent: "spruce", href: "/in-home-care/new-albany" },
+    { name: "Alcorn", accent: "green", href: "/service-area" },
+    { name: "Benton", accent: "pink", href: "/service-area" },
+    { name: "Calhoun", accent: "spruce", href: "/service-area" },
     { name: "Chickasaw", accent: "clay", href: "/service-area" },
-    { name: "Monroe", accent: "ochre", href: "/service-area" },
+    { name: "Itawamba", accent: "ochre", href: "/service-area" },
     { name: "Lafayette", accent: "wine", href: "/service-area" },
-    { name: "Itawamba", accent: "green", href: "/service-area" },
+    { name: "Lee", accent: "green", href: "/in-home-care/tupelo" },
+    { name: "Marshall", accent: "pink", href: "/service-area" },
+    { name: "Monroe", accent: "spruce", href: "/service-area" },
+    { name: "Pontotoc", accent: "clay", href: "/in-home-care/pontotoc" },
+    { name: "Prentiss", accent: "ochre", href: "/service-area" },
+    { name: "Tippah", accent: "wine", href: "/service-area" },
+    { name: "Union", accent: "green", href: "/in-home-care/new-albany" },
   ],
 
   towns: [
@@ -68,27 +76,36 @@ export const site = {
     { name: "New Albany", slug: "new-albany", county: "Union", page: true },
     { name: "Pontotoc", slug: "pontotoc", county: "Pontotoc", page: true },
     { name: "Oxford", slug: "oxford", county: "Lafayette", page: false },
+    { name: "Corinth", slug: "corinth", county: "Alcorn", page: false },
+    { name: "Holly Springs", slug: "holly-springs", county: "Marshall", page: false },
+    { name: "Booneville", slug: "booneville", county: "Prentiss", page: false },
+    { name: "Ripley", slug: "ripley", county: "Tippah", page: false },
     { name: "Amory", slug: "amory", county: "Monroe", page: false },
     { name: "Aberdeen", slug: "aberdeen", county: "Monroe", page: false },
     { name: "Houston", slug: "houston", county: "Chickasaw", page: false },
     { name: "Okolona", slug: "okolona", county: "Chickasaw", page: false },
     { name: "Fulton", slug: "fulton", county: "Itawamba", page: false },
+    { name: "Calhoun City", slug: "calhoun-city", county: "Calhoun", page: false },
+    { name: "Ashland", slug: "ashland", county: "Benton", page: false },
   ],
 
-  /* Claims we are NOT permitted to publish yet. Kept here so nobody
-   * quietly reintroduces them later. Client said "hold off" 2026-08-24. */
+  /* Things that must NOT appear on the site. Kept here so nobody quietly
+   * reintroduces them later.
+   *
+   * The first two are from 2026-08-24 ("hold off"). The rest are from the
+   * client's texts on 2026-12-09, which narrowed the business to in-home
+   * care for elderly and disabled adults, paid for by Medicaid. */
   withheldClaims: [
     "insured and bonded",
-    "Medicaid E&D Waiver enrolled provider",
     "specific license or certification numbers",
-    /* Added 2026-08-25 with the confirmed service list. Home and Community
-     * Supports, Supervised Living and Behavior Support are ID/DD Waiver
-     * categories, and providing them under the waiver requires Department
-     * of Mental Health provider certification. The site describes what she
-     * does and does NOT claim she is certified or waiver-enrolled. Publishing
-     * those service names invites the question, so it needs answering. */
-    "DMH provider certification for ID/DD Waiver services",
-    "ability to bill the ID/DD Waiver for supervised living or behavior support",
+    "IDD, autism, mental health, or behavior support services",
+    "supervised or supported living, or any residential service",
+    "home and community supports",
+    "caregivers driving or transporting clients",
+    "Medicare coverage of any kind",
+    "long-term care insurance",
+    "published rates or prices",
+    "any other agency she has worked for",
   ],
 } as const;
 
@@ -117,61 +134,29 @@ export const howItStarts = [
 ];
 
 export const countyNames = site.counties.map((c) => c.name);
+export const countyCount = site.counties.length;
+/* Spelled out, because the count appears mid-sentence all over the site.
+ * Change this alongside the list above. */
+export const countyCountWord = "thirteen";
+export const countyCountWordCap = "Thirteen";
 
 export const NAV = [
   { label: "Services", href: "/services" },
   { label: "Her Story", href: "/about" },
   { label: "Where We Go", href: "/service-area" },
-  { label: "What It Costs", href: "/paying-for-care" },
+  { label: "Medicaid", href: "/paying-for-care" },
   { label: "Answers", href: "/answers" },
   { label: "Contact", href: "/contact" },
 ];
 
-/* Confirmed by the client 2026-08-25, replacing the earlier inferred list.
- *
- * Her own words: "we also do in home respite, home community support,
- * supervised living, behavioral supervised living, and behavior support for
- * the autistic. We also serve mental illness, elderly and disabled, and
- * veterans."
- *
- * Those are not loose descriptions. Home and Community Supports, Supervised
- * Living, Behavior Support and In-Home Respite are all named service
- * categories in Mississippi's ID/DD Waiver, administered by the Division of
- * Medicaid with provider certification through the Department of Mental
- * Health. So the copy below uses the real category names and describes them
- * the way the state does.
- *
- * What it does NOT do is claim she is a certified or enrolled provider of
- * any of them. That sits in withheldClaims until she says otherwise, and it
- * is the single most important thing not to get wrong on this page.
- *
- * SUPERVISED LIVING IS RESIDENTIAL. Staff on site 24 hours, generally no
- * more than six people to a home. That is a different service model from
- * the rest of this list, which is why the two are separated into groups
- * rather than listed as though they were interchangeable. */
-
-/* The two things she does are genuinely different: going to someone's own
- * home, and staffing a home people live in. A reader looking for help for
- * their mother and a family looking for a placement for their adult son
- * are not the same reader and should not have to sort the list themselves. */
-export const SERVICE_GROUPS = [
-  {
-    id: "at-home",
-    name: "In their own home",
-    blurb:
-      "We come to them. Hours are built around what is actually hard right now, and change as that changes.",
-  },
-  {
-    id: "supported-living",
-    name: "Supported living and behavior support",
-    blurb:
-      "For adults who need more than a few hours a day, including a staffed home to live in and specialist behavior support.",
-  },
-] as const;
+/* Narrowed by the client 2026-12-09 to in-home care for elderly and
+ * disabled adults only. The IDD, behavior support, supervised living, home
+ * and community supports, and transportation services that used to be
+ * listed here were removed at her request, and their old URLs redirect
+ * (see next.config.ts). Caregivers do not drive clients. */
 export const services = [
   {
     slug: "personal-care",
-    group: "at-home",
     accent: "pink",
     name: "Personal care",
     blurb:
@@ -190,7 +175,6 @@ export const services = [
   },
   {
     slug: "companion-care",
-    group: "at-home",
     accent: "ochre",
     name: "Companion care",
     blurb:
@@ -208,26 +192,7 @@ export const services = [
     note: "Isolation is not a small problem. A caregiver who is there three afternoons a week often catches a decline weeks before anyone else would.",
   },
   {
-    slug: "idd-and-mental-health-support",
-    group: "at-home",
-    accent: "spruce",
-    name: "IDD and mental health support",
-    blurb:
-      "Aaliyah spent eight years supporting adults with intellectual and developmental disabilities and mental illness before opening her own agency.",
-    forWhom:
-      "An adult with an intellectual or developmental disability, or with a serious mental illness, who needs consistent daily support to live in the community.",
-    includes: [
-      "Support with daily routines and personal care",
-      "Help keeping appointments and taking medication on schedule",
-      "Community access for errands, activities, and getting out of the house",
-      "Consistency of caregiver, which matters more here than anywhere",
-      "Communication with family and support coordinators",
-    ],
-    note: "This is the work Aaliyah did for eight years before she opened Hodges. It is not an add-on service here.",
-  },
-  {
     slug: "meals-and-homemaking",
-    group: "at-home",
     accent: "clay",
     name: "Meals and homemaking",
     blurb:
@@ -244,102 +209,7 @@ export const services = [
     note: "Housekeeping is often the first thing to slip and the last thing anyone will ask for help with. It is a normal part of care, not an admission of anything.",
   },
   {
-    slug: "errands-and-transportation",
-    group: "at-home",
-    accent: "green",
-    name: "Errands and transportation",
-    blurb:
-      "Rides to the doctor, the pharmacy, and the grocery store, with someone who walks in alongside them.",
-    forWhom:
-      "Someone who has stopped driving, or should, and is missing appointments because getting there has become the hard part.",
-    includes: [
-      "Rides to medical and dental appointments",
-      "Walking in and waiting through the visit",
-      "Pharmacy pickups",
-      "Grocery shopping and other errands",
-      "Church, the bank, the barber, visiting family",
-    ],
-    note: "Giving up the keys is one of the hardest days in a person's life. Reliable rides are what makes it survivable.",
-  },
-  {
-    slug: "home-and-community-supports",
-    group: "at-home",
-    accent: "spruce",
-    name: "Home and community supports",
-    blurb:
-      "Daily help at home plus getting out into the community, for adults who need support to live independently rather than in a facility.",
-    forWhom:
-      "An adult with an intellectual or developmental disability, or with a mental illness, who can live in the community with the right support in place for a few hours a day.",
-    includes: [
-      "Help with bathing, dressing, and personal care",
-      "Meal preparation and eating",
-      "Keeping the home clean, safe, and running",
-      "Getting to appointments, work, church, and activities",
-      "Building the everyday skills that keep independence going",
-      "Support with money, shopping, and planning the week",
-    ],
-    note: "Home and Community Supports is a named service in Mississippi's ID/DD Waiver. Whether the waiver pays for it in a particular case is decided by the Division of Medicaid, not by us.",
-  },
-  {
-    slug: "supervised-living",
-    group: "supported-living",
-    accent: "green",
-    name: "Supervised living",
-    blurb:
-      "A staffed home to live in, with someone there around the clock. A small household, not an institution.",
-    forWhom:
-      "An adult who cannot safely live alone and needs support available at any hour, but who should not be in a nursing facility to get it.",
-    includes: [
-      "Staff on site 24 hours a day, every day",
-      "A small household rather than a facility",
-      "Personal care, meals, and help running the home",
-      "Transport to day programs, work, and community activities",
-      "Shopping for food and personal things",
-      "Help managing money",
-    ],
-    note: "This one is residential. The person lives here, rather than us coming to them, which makes it a different arrangement from the rest of what we do. Under Mississippi's ID/DD Waiver definition, supervised living means staff on site around the clock who can answer a call for help within five minutes, in a home of generally no more than six people.",
-  },
-  {
-    slug: "behavioral-supervised-living",
-    group: "supported-living",
-    accent: "wine",
-    name: "Behavioral supervised living",
-    blurb:
-      "Supervised living for someone whose behavior needs a staff team trained specifically for it, working to a written plan.",
-    forWhom:
-      "An adult who needs a staffed home and whose behavior has made other placements break down, or who has been told repeatedly that a service is not equipped for them.",
-    includes: [
-      "Everything supervised living covers",
-      "Staff trained for the specific behaviors involved",
-      "A written behavior support plan the whole team works to",
-      "Consistency of approach, which matters more here than anywhere",
-      "Close communication with family and support coordinators",
-      "Careful, documented review of what is and is not working",
-    ],
-    note: "Families reach this point having usually been turned away before. Being told a service is not equipped for your son is its own kind of exhausting, and it is worth saying plainly on the phone what has already been tried.",
-  },
-  {
-    slug: "behavior-support",
-    group: "supported-living",
-    accent: "clay",
-    name: "Behavior support for autistic adults",
-    blurb:
-      "Working out what a behavior is actually communicating, then building a plan around it and training everyone who needs to follow it.",
-    forWhom:
-      "An autistic adult, or an adult with an intellectual or developmental disability, whose behavior is getting in the way of the other support they receive.",
-    includes: [
-      "Understanding what the behavior is doing for the person",
-      "A written support plan built around that, not around compliance",
-      "Training the staff who deliver it day to day",
-      "Training family members who want to use the same approach",
-      "Reviewing and adjusting as things change",
-      "Working alongside the other services already in place",
-    ],
-    note: "Mississippi's ID/DD Waiver describes behavior support as a service for people whose behavior stops them benefiting from the other services they receive. The point is not to make someone easier to manage. It is to work out what they are trying to tell us and remove the reason.",
-  },
-  {
     slug: "respite-for-family",
-    group: "at-home",
     accent: "wine",
     name: "In-home respite",
     blurb:
@@ -356,46 +226,24 @@ export const services = [
   },
 ] as const;
 
-/* Who she serves, in her words: "mental illness, elderly and disabled, and
- * veterans", plus autistic adults, which her behavior support work implies.
- *
- * This is its own section on the site because the service list alone does
- * not answer the question people are actually asking, which is "do you deal
- * with someone like my son". A list of tasks does not answer that. Naming
- * the person does. */
+/* Who she serves, as of 2026-12-09: elderly and disabled adults, and
+ * nobody else. */
 export const WHO_WE_SERVE = [
   {
     id: "elderly",
     accent: "pink",
-    name: "Elderly and disabled adults",
+    name: "Older adults",
     body: "Someone who wants to stay in the house they know, and needs help with the parts of the day that have got harder. This is most of the families who call us.",
   },
   {
-    id: "idd",
+    id: "disabled",
     accent: "spruce",
-    name: "Adults with IDD and autistic adults",
-    body: `${site.firstName} spent eight years supporting adults with intellectual and developmental disabilities before she opened this agency. It is not a service she added on. It is where she started.`,
-  },
-  {
-    id: "mental-illness",
-    accent: "ochre",
-    name: "Adults living with mental illness",
-    body: "Consistent daily support from people who are not startled by a bad week. Keeping appointments, keeping medication on schedule, and keeping a life going around it.",
-  },
-  {
-    id: "veterans",
-    accent: "green",
-    name: "Veterans",
-    body: "North Mississippi has a lot of veterans, and a lot of them are paying out of pocket for care a benefit would cover. We serve veterans and their surviving spouses, and we will point you at the people who file those claims for free.",
+    name: "Adults with disabilities",
+    body: "Someone whose disability makes bathing, dressing, cooking, or keeping house hard to manage alone, and who would rather have help at home than move somewhere else to get it.",
   },
 ] as const;
 
 export type Service = (typeof services)[number];
-
-/* TODO(client): REAL NUMBERS REQUIRED before this page can ship.
- * Package 2 sells published pricing as a differentiator, so these
- * placeholders must be replaced, not quietly deleted. */
-export const PRICING_CONFIRMED = false;
 
 export const faqs = [
   {
@@ -430,33 +278,18 @@ export const faqs = [
     withheld: true,
   },
   {
-    q: "Do you have somewhere for someone to live, or do you only come to the house?",
-    a: "Both. Most of what we do is in someone's own home, on a schedule. We also provide supervised living, which is a staffed home with someone on site around the clock, for adults who cannot safely live alone. Those are different arrangements and we will be straight with you about which one fits.",
-    group: "What we do",
-  },
-  {
-    q: "Do you work with autistic adults and people with intellectual disabilities?",
-    a: `Yes, and it is where ${site.firstName} started. She spent eight years supporting adults with intellectual and developmental disabilities and with mental illness before opening this agency. We provide home and community supports, supervised living, behavioral supervised living, and behavior support.`,
-    group: "What we do",
-  },
-  {
-    q: "We have been turned away before. Is it worth calling?",
-    a: "Yes, and please say so on the phone. Families whose relative has been told a service is not equipped for them usually spend the first ten minutes bracing for it to happen again. Tell us what has already broken down and what was tried, because that is the useful information.",
-    group: "Trust and safety",
-  },
-  {
-    q: "Do you work with veterans?",
-    a: "Yes. A lot of families here are paying privately for care that a VA benefit would help with, and never knew the benefit existed. We are not a VA provider and we do not file claims, but we will point you at the county veterans service officers who do it for free.",
-    group: "Paying for care",
-  },
-  {
     q: "Is this medical care?",
     a: "No. This is non-medical in-home care, meaning help with daily living rather than skilled nursing. We do not provide wound care, injections, or therapy. If those are needed, they come from a home health agency, and the two often run alongside each other.",
     group: "What we do",
   },
   {
+    q: "Can a caregiver drive my mother to her appointments?",
+    a: "No. Our caregivers do not drive clients anywhere. What they can do is have her washed, dressed, fed, and ready at the door when whoever is taking her arrives.",
+    group: "What we do",
+  },
+  {
     q: "How many hours do we have to book?",
-    a: "It depends on what they need. Some families start with a few hours a week for bathing and errands. Others need daily help or overnight cover. Start with what is actually a problem right now.",
+    a: "It depends on what they need. Some families start with a few hours a week for bathing and meals. Others need daily help or overnight cover. Start with what is actually a problem right now.",
     group: "What we do",
   },
   {
@@ -465,20 +298,13 @@ export const faqs = [
     group: "What we do",
   },
   {
-    q: "What does in-home care cost?",
-    a: "TODO(client): publish real private-pay hourly ranges here. This is the single most searched question in this category and Package 2 sells transparent pricing as the differentiator.",
-    group: "Paying for care",
-    withheld: true,
-  },
-  {
     q: "Does Medicaid pay for this?",
-    a: "Mississippi's Medicaid Elderly and Disabled Waiver can cover in-home personal care for people who qualify. Eligibility is decided by the Division of Medicaid, not by us. TODO(client): confirm enrollment status before stating whether we can bill it.",
+    a: "Yes. We provide care through Mississippi Medicaid's Elderly and Disabled Waiver, which pays for help at home for people who qualify. Whether someone qualifies is decided by the Division of Medicaid, not by us, and we can walk you through how to apply.",
     group: "Paying for care",
-    withheld: true,
   },
   {
-    q: "Does Medicare pay for this?",
-    a: "Generally no. Medicare covers short-term skilled care after a hospital stay, not ongoing help with bathing, meals, and housekeeping. Most families pay privately, use long-term care insurance, or qualify for a Medicaid waiver.",
+    q: "What if we are not on Medicaid yet?",
+    a: `Call ${site.phone} anyway. ${site.firstName} can tell you how the application works, who to ring first, and what to have ready.`,
     group: "Paying for care",
   },
 ] as const;

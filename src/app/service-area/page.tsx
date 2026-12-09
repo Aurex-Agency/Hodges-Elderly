@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CallButton, ClosingCta, Footer, Header, PageHero } from "@/components/chrome";
-import { site } from "@/lib/site";
+import { countyCountWordCap, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Service Area | Seven North Mississippi Counties",
+  title: `Service Area | ${countyCountWordCap} North Mississippi Counties`,
   description:
-    "Hodges Elderly and Disable Services provides in-home care in Lee, Pontotoc, Union, Chickasaw, Monroe, Lafayette, and Itawamba counties.",
+    "In-home care across thirteen North Mississippi counties, from Lee, Pontotoc, and Union to Alcorn, Marshall, and Lafayette. See the full list.",
   alternates: { canonical: "/service-area" },
 };
 
@@ -17,7 +17,7 @@ export default function ServiceArea() {
       <main id="main">
         <PageHero
           eyebrow="Where we go"
-          title="Seven counties, all within reach of Tupelo."
+          title={`${countyCountWordCap} counties, all within reach of Tupelo.`}
           lede={`If you are just outside the line, call anyway. ${site.firstName} will tell you honestly whether she can serve you.`}
         />
 
@@ -34,7 +34,10 @@ export default function ServiceArea() {
                       "--accent-wash": `var(--color-${county.accent}-wash)`,
                     } as React.CSSProperties
                   }
-                  className="group bg-page/75 p-9 transition-colors duration-300 hover:bg-[var(--accent-wash)]"
+                  /* Thirteen tiles leave one over in both the two and three
+                     column grids, so the last one runs the full width
+                     rather than leaving an empty block beside it. */
+                  className="group bg-page/75 p-9 transition-colors duration-300 last:sm:col-span-2 last:lg:col-span-3 hover:bg-[var(--accent-wash)]"
                 >
                   <h2 className="font-display text-[1.7rem] font-semibold text-ink transition-colors duration-300 group-hover:text-[var(--accent)]">
                     {county.name} County

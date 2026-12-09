@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ServiceIllustration from "@/components/ServiceIllustration";
 import { ClosingCta, Footer, Header, PageHero } from "@/components/chrome";
-import { services, site } from "@/lib/site";
+import { services, site, countyCountWord } from "@/lib/site";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -150,13 +150,7 @@ export default async function ServicePage({
           <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
             <h2 className="text-[2.1rem]">Where we provide it</h2>
             <p className="mt-4 max-w-2xl text-xl text-ink-soft">
-              {/* Residential services are not "available across seven
-                  counties" the way a visiting service is: a staffed home is
-                  in one specific place. Saying otherwise would imply she has
-                  homes everywhere, which is not something we know. */}
-              {service.group === "supported-living"
-                ? `We serve families across all seven counties. Call ${site.phone} and we will tell you what is available and where.`
-                : `${service.name} is available across all seven counties we serve.`}
+              {`${service.name} is available across all ${countyCountWord} counties we serve.`}
             </p>
             <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
               {site.towns
@@ -176,7 +170,7 @@ export default async function ServicePage({
                   href="/service-area"
                   className="text-xl font-semibold text-pink underline decoration-pink-soft decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-pink"
                 >
-                  All seven counties
+                  All {countyCountWord} counties
                 </Link>
               </li>
             </ul>
