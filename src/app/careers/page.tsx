@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { submitApplication } from "@/app/actions";
 import LeadForm, { type Field } from "@/components/LeadForm";
 import { Footer, Header, PageHero } from "@/components/chrome";
-import { countyNames, site } from "@/lib/site";
+import { countyNames, site, countyCountWord } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Caregiver Jobs in North Mississippi",
-  description: `Apply to work as a caregiver with ${site.shortName} in Tupelo, New Albany, Pontotoc, and across seven North Mississippi counties.`,
+  description: `Apply to work as a caregiver with ${site.shortName} in Tupelo, New Albany, Pontotoc, and across ${countyCountWord} North Mississippi counties.`,
   alternates: { canonical: "/careers" },
 };
 
@@ -51,9 +51,9 @@ export default function Careers() {
               <h2 className="text-[2.1rem] text-ink">What the work is</h2>
               <p>
                 Going into someone&rsquo;s home and helping them stay in it.
-                Bathing and dressing, meals, laundry, rides to the doctor,
+                Bathing and dressing, meals, laundry,
                 company through a long afternoon. Some clients need a few hours
-                a week; some need daily help.
+                a week; some need daily help. Caregivers do not drive clients.
               </p>
               <h2 className="pt-2 text-[2.1rem] text-ink">Who does well here</h2>
               <p>
@@ -62,13 +62,13 @@ export default function Careers() {
                 and treating someone&rsquo;s home like their home.
               </p>
               <p>
-                Experience with elderly clients, or with intellectual and
-                developmental disabilities, is valuable. So is having cared for
+                Experience with elderly clients, or with adults who have a
+                disability, is valuable. So is having cared for
                 your own family. Tell us either way.
               </p>
               <h2 className="pt-2 text-[2.1rem] text-ink">Where we need people</h2>
               <p>
-                Across all seven counties we serve:{" "}
+                Across all {countyCountWord} counties we serve:{" "}
                 {countyNames.join(", ")}. Living close to the families you
                 serve makes everything easier, so tell us where you are.
               </p>

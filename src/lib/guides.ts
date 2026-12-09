@@ -5,9 +5,9 @@
  * parent. "Guides" tells them the page will answer something; "blog"
  * tells them it will be about us.
  *
- * Every guide here answers a question people in these seven counties
+ * Every guide here answers a question people in these thirteen counties
  * genuinely type into Google, and every factual claim in one is sourced
- * to a primary source (Medicaid, VA, MSDH, Three Rivers PDD) rather than
+ * to a primary source (Medicaid, MSDH, the planning and development districts) rather than
  * to another agency's marketing page.
  *
  * Dates are literal strings, not new Date(), so a rebuild never quietly
@@ -45,63 +45,24 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
-    slug: "what-in-home-care-costs-in-mississippi",
-    title: "What in-home care actually costs in Mississippi",
-    metaTitle: "What In-Home Care Costs in Mississippi",
-    description:
-      "Real hourly ranges for non-medical in-home care in Mississippi, how many hours families usually start with, and the four ways people pay for it.",
-    dek: "Mississippi has the lowest in-home care rates in the country. That is genuinely good news, and it still adds up faster than most families expect.",
-    category: "Paying for care",
-    published: "2026-08-25",
-    updated: "2026-08-25",
-    readMinutes: 7,
-    question: "How much does in-home care cost per hour in Mississippi?",
-    accent: "pink",
-    related: [
-      { label: "How families pay for care", href: "/paying-for-care" },
-      { label: "What we do in the home", href: "/services" },
-      { label: "Answers for families", href: "/answers" },
-    ],
-  },
-  {
     slug: "elderly-and-disabled-waiver-north-mississippi",
     title:
       "How to apply for the Elderly and Disabled Waiver in North Mississippi",
     metaTitle: "Applying for the E&D Waiver in North Mississippi",
     description:
-      "Mississippi's waiver pays for in-home care instead of a nursing home. Who qualifies, who runs it in our seven counties, and how to start.",
+      "Mississippi's waiver pays for in-home care instead of a nursing home. Who qualifies, who runs it in our thirteen counties, and how to start.",
     dek: "If your parent would otherwise need a nursing home, Mississippi Medicaid may pay for care at home instead. Almost nobody explains how to actually start that process locally, so here it is.",
     category: "Paying for care",
     published: "2026-08-25",
-    updated: "2026-08-25",
+    updated: "2026-12-09",
     readMinutes: 8,
     question:
       "How do I apply for the Mississippi Elderly and Disabled Waiver near Tupelo?",
     accent: "green",
     related: [
-      { label: "How families pay for care", href: "/paying-for-care" },
+      { label: "Paying for care with Medicaid", href: "/paying-for-care" },
       { label: "Personal care at home", href: "/services/personal-care" },
-      { label: "The seven counties we serve", href: "/service-area" },
-    ],
-  },
-  {
-    slug: "home-health-vs-in-home-care",
-    title: "Home health or in-home care: which one do you actually need?",
-    metaTitle: "Home Health vs In-Home Care: What Medicare Pays",
-    description:
-      "They sound identical and are not. One is skilled care Medicare may pay for. The other is daily help at home that it will not.",
-    dek: "Two different services, two different rulebooks, and one very expensive misunderstanding. Most families find out which is which after they have already been billed.",
-    category: "Getting started",
-    published: "2026-08-25",
-    updated: "2026-08-25",
-    readMinutes: 6,
-    question:
-      "What is the difference between home health care and in-home care, and does Medicare pay?",
-    accent: "spruce",
-    related: [
-      { label: "What we do in the home", href: "/services" },
-      { label: "Answers for families", href: "/answers" },
-      { label: "How families pay for care", href: "/paying-for-care" },
+      { label: "The thirteen counties we serve", href: "/service-area" },
     ],
   },
   {
@@ -121,26 +82,6 @@ export const guides: Guide[] = [
       { label: "How care starts with us", href: "/contact" },
       { label: "Companion care", href: "/services/companion-care" },
       { label: "Respite for family", href: "/services/respite-for-family" },
-    ],
-  },
-  {
-    slug: "va-aid-and-attendance-for-in-home-care",
-    title: "VA Aid and Attendance, and how families use it to pay for care",
-    metaTitle: "VA Aid & Attendance for In-Home Care in Mississippi",
-    description:
-      "A monthly VA supplement wartime veterans and surviving spouses can put toward in-home care. Who qualifies, current rates, and free help filing.",
-    dek: "It is one of the most underclaimed benefits in the country, and in a state with as many veterans as Mississippi that is a lot of families paying out of pocket for something already owed to them.",
-    category: "Paying for care",
-    published: "2026-08-25",
-    updated: "2026-08-25",
-    readMinutes: 7,
-    question:
-      "Can VA benefits pay for in-home care for a veteran or surviving spouse?",
-    accent: "wine",
-    related: [
-      { label: "How families pay for care", href: "/paying-for-care" },
-      { label: "Personal care at home", href: "/services/personal-care" },
-      { label: "Contact us", href: "/contact" },
     ],
   },
 ];

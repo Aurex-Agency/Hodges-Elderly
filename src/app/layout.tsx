@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Hodges",
   },
   description:
-    "Founder-led in-home care, supervised living, and behavior support across seven counties in North Mississippi. Call 662-788-2032.",
+    "Founder-led in-home care for elderly and disabled adults across thirteen counties in North Mississippi. Call 662-788-2032.",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -85,7 +85,7 @@ export default function RootLayout({
               "@id": `${site.url}/#business`,
               name: site.name,
               description:
-                "Non-medical care for elderly and disabled adults, adults with IDD, autistic adults, adults living with mental illness, and veterans, across seven counties in North Mississippi. In-home support, supervised living, and behavior support.",
+                "Non-medical in-home care for elderly and disabled adults across thirteen counties in North Mississippi. Personal care, companion care, meals and homemaking, and in-home respite, paid for through Mississippi Medicaid's Elderly and Disabled Waiver.",
               telephone: site.phone,
               email: site.email,
               url: site.url,
@@ -115,10 +115,8 @@ export default function RootLayout({
                 "personal care",
                 "companion care",
                 "in-home respite",
-                "home and community supports",
-                "supervised living",
-                "behavior support",
-                "autism support",
+                "meals and homemaking",
+                "Mississippi Medicaid Elderly and Disabled Waiver",
                 "caregiver support",
               ],
               hasOfferCatalog: {

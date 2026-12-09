@@ -4,7 +4,7 @@ import MobileNav from "./MobileNav";
 import BloomingMagnolia from "./motion/BloomingMagnolia";
 import { Reveal, RevealGroup, RevealItem } from "./motion/Reveal";
 import { guides } from "@/lib/guides";
-import { site, services, NAV } from "@/lib/site";
+import { site, services, NAV, countyCountWord } from "@/lib/site";
 
 export function CallButton({
   variant = "solid",
@@ -159,9 +159,8 @@ export function Footer() {
         <div className="border-b border-rule pb-10">
           <Logo />
           <p className="mt-5 max-w-md text-lg text-ink-soft">
-            Locally founded care for elderly and disabled adults, adults with
-            IDD, and adults living with mental illness, across North
-            Mississippi. In their own home, or in a home we staff.
+            Locally founded in-home care for elderly and disabled adults
+            across North Mississippi, paid for by Medicaid.
           </p>
         </div>
 
@@ -200,7 +199,7 @@ export function Footer() {
                 href="/service-area"
                 className="text-lg text-ink-soft transition-colors duration-200 hover:text-pink"
               >
-                All seven counties
+                All {countyCountWord} counties
               </Link>
             </li>
           </ul>
@@ -274,6 +273,7 @@ export function Footer() {
           </p>
           <p className="text-base text-ink-faint">
             Non-medical care. Not a home health or hospice provider.
+            Photographs are illustrative.
           </p>
         </div>
       </div>

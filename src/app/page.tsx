@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Magnolia from "@/components/Magnolia";
 import BloomingMagnolia from "@/components/motion/BloomingMagnolia";
@@ -9,15 +10,24 @@ import FigureScene from "@/components/FigureScene";
 import ServicesExplorer from "@/components/ServicesExplorer";
 import { CallButton, ClosingCta, Footer, Header } from "@/components/chrome";
 import { guides } from "@/lib/guides";
-import { WHO_WE_SERVE, countyNames, howItStarts, site, services } from "@/lib/site";
+import {
+  PHOTOS,
+  PHOTO_SIZE,
+  WHO_WE_SERVE,
+  countyCount,
+  countyCountWord,
+  countyCountWordCap,
+  countyNames,
+  howItStarts,
+  site,
+  services,
+} from "@/lib/site";
 
 const STATS = [
-  { value: 8, suffix: "years", accent: "spruce", label: "caring for elderly, IDD, and mental health clients" },
-  { value: 7, suffix: "counties", accent: "clay", label: "across North Mississippi, all locally served" },
+  { value: 8, suffix: "years", accent: "spruce", label: "of caregiving before she opened her own agency" },
+  { value: countyCount, suffix: "counties", accent: "clay", label: "across North Mississippi, all locally served" },
   { value: null, suffix: "Founder-led", accent: "pink", label: `you talk to ${site.founder}, not a franchise office` },
 ];
-
-const atHome = services.filter((s) => s.group === "at-home");
 
 export default function Home() {
   return (
@@ -36,7 +46,7 @@ export default function Home() {
           </div>
           <HeroBloom className="pointer-events-none absolute -right-44 -top-20 hidden h-[54rem] w-[54rem] opacity-[0.88] lg:block" />
 
-          <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pb-40 lg:pt-28">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-14 sm:pb-28 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pb-32 lg:pt-24">
             <RevealGroup className="max-w-2xl" stagger={0.09}>
               <RevealItem>
                 <p className="flex items-center gap-3 text-base font-bold uppercase tracking-[0.18em] text-green">
@@ -54,8 +64,8 @@ export default function Home() {
 
               <RevealItem>
                 <p className="mt-7 max-w-xl text-2xl text-ink-soft">
-                  In-home care for aging parents and grandparents across seven
-                  counties around Tupelo, so they keep the home they know and
+                  In-home care for aging parents and grandparents across{" "}
+                  {countyCountWord} counties around Tupelo, so they keep the home they know and
                   you stop lying awake about the days you can&rsquo;t be there.
                 </p>
               </RevealItem>
@@ -79,11 +89,23 @@ export default function Home() {
                 </p>
               </RevealItem>
             </RevealGroup>
+
+            {/* The first thing on the page, so it loads eagerly. The bloom
+                stays behind it and shows around the edges. */}
+            <Reveal delay={0.15}>
+              <Image
+                src={PHOTOS.hero.src}
+                alt={PHOTOS.hero.alt}
+                {...PHOTO_SIZE}
+                priority
+                sizes="(min-width: 1024px) 34rem, 100vw"
+                className="aspect-[4/3] w-full rounded-panel border border-rule object-cover shadow-[0_24px_60px_-28px_rgba(20,50,40,0.45)]"
+              />
+            </Reveal>
           </div>
         </section>
 
-        {/* Three things that are true today. The insured/bonded and waiver
-            claims belong here too — withheld until the client confirms. */}
+        {/* Three things that are true today. */}
         <section className="border-y border-rule bg-mist/65">
           <div className="mx-auto grid max-w-6xl gap-px bg-rule sm:grid-cols-3">
             {STATS.map((s) => (
@@ -99,12 +121,7 @@ export default function Home() {
         </section>
 
         {/* Openable in place: the "what does personal care actually cover"
-            question gets answered without leaving the page.
- 
-            Only the at-home services are listed here. Supervised living is a
-            different arrangement entirely, and burying a residential service
-            in a list titled "in the home" would be misleading. It gets its
-            own pointer below. */}
+            question gets answered without leaving the page. */}
         <section className="mx-auto max-w-6xl px-6 py-20 sm:py-28 lg:py-40">
           <Reveal className="max-w-3xl">
             <h2 className="text-4xl lg:text-5xl">What we do in the home</h2>
@@ -115,24 +132,31 @@ export default function Home() {
             </p>
           </Reveal>
 
-          <ServicesExplorer services={atHome} />
+          <ServicesExplorer services={services} />
         </section>
 
-        {/* Who we work with, and the services that are not in-home.
- 
-            This is here because the list above answers "what do you do" and
-            people ring up asking "do you deal with someone like my son".
-            Those are different questions. */}
+        {/* Who we work with, and how it is paid for. */}
         <section className="border-y border-rule bg-mist/65">
           <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28 lg:py-32">
-            <Reveal className="max-w-3xl">
-              <h2 className="text-4xl lg:text-5xl">Who we work with</h2>
-              <p className="mt-5 text-2xl text-ink-soft">
-                Elderly and disabled adults, adults with IDD and autistic
-                adults, people living with mental illness, and veterans. If
-                you have been turned away before, say so when you call.
-              </p>
-            </Reveal>
+            <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
+              <Reveal>
+                <h2 className="text-4xl lg:text-5xl">Who we work with</h2>
+                <p className="mt-5 text-2xl text-ink-soft">
+                  Elderly and disabled adults who want to stay in their own
+                  home, and the families who have been holding things
+                  together for them.
+                </p>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <Image
+                  src={PHOTOS.whoWeServe.src}
+                  alt={PHOTOS.whoWeServe.alt}
+                  {...PHOTO_SIZE}
+                  sizes="(min-width: 1024px) 34rem, 100vw"
+                  className="aspect-[3/2] w-full rounded-panel border border-rule object-cover"
+                />
+              </Reveal>
+            </div>
 
             <RevealGroup as="ul" className="mt-14 grid gap-8 sm:grid-cols-2" stagger={0.07}>
               {WHO_WE_SERVE.map((w) => (
@@ -157,19 +181,20 @@ export default function Home() {
 
             <Reveal className="mt-12 rounded-panel border-2 border-green bg-green-wash p-8 sm:p-10">
               <h3 className="font-display text-[1.8rem] font-bold text-forest">
-                When a few hours a day is not enough
+                Paid for by Medicaid
               </h3>
               <p className="mt-4 max-w-2xl text-xl text-ink-soft">
-                We also provide supervised living and behavioral supervised
-                living, which is a staffed home to live in with someone there
-                around the clock, and behavior support for autistic adults.
+                We provide care through Mississippi Medicaid&rsquo;s Elderly
+                and Disabled Waiver, which pays for help at home for people
+                who qualify. If you have not applied yet, we can tell you
+                where to start.
               </p>
               <p className="mt-6">
                 <Link
-                  href="/services"
+                  href="/paying-for-care"
                   className="text-xl font-semibold text-pink underline decoration-pink-soft decoration-2 underline-offset-[6px] transition-colors duration-200 hover:decoration-pink"
                 >
-                  See everything we do
+                  How Medicaid pays for care at home
                 </Link>
               </p>
             </Reveal>
@@ -271,9 +296,8 @@ export default function Home() {
                 her.
               </p>
               <p>
-                She went on to spend eight years supporting adults with
-                intellectual and developmental disabilities and with mental
-                illness. She opened Hodges to do it on her own terms:
+                She went on to spend eight years as a caregiver. She opened
+                Hodges to do the work on her own terms:
                 compassion, dignity, and a genuine passion for serving others.
               </p>
               <p>
@@ -294,7 +318,7 @@ export default function Home() {
             <Reveal>
               <h2 className="text-4xl lg:text-5xl">Where we go</h2>
               <p className="mt-5 text-xl text-ink-soft">
-                Seven counties, all within reach of Tupelo. If you are just
+                {countyCountWordCap} counties, all within reach of Tupelo. If you are just
                 outside the line, call anyway. {site.firstName} will tell you
                 honestly whether she can serve you.
               </p>
@@ -345,9 +369,8 @@ export default function Home() {
                 Working out what to do next?
               </h2>
               <p className="mt-5 text-2xl text-ink-soft">
-                Plain guides to the things nobody explains: what care costs
-                here, what Medicaid and Medicare actually cover, and how to
-                tell when help is needed.
+                Plain guides to the things nobody explains: how Medicaid pays
+                for care at home, and how to tell when help is needed.
               </p>
             </Reveal>
 

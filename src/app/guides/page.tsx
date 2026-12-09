@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Guides for North Mississippi Families",
   description:
-    "Plain answers on what care costs in Mississippi, what Medicaid and Medicare cover, VA benefits, and how to tell when a parent needs help at home.",
+    "Plain answers on how Medicaid pays for care at home in Mississippi, and how to tell when a parent needs help.",
   alternates: { canonical: "/guides" },
 };
 
@@ -45,7 +45,7 @@ export default function Guides() {
         <PageHero
           eyebrow="Guides"
           title="The things nobody explains until you have to find out."
-          lede="Written for families in these seven counties, with every figure traced back to Medicaid, the VA, or the office that actually administers the program. No sales pitch buried in the middle."
+          lede="Written for families in these thirteen counties, with every figure traced back to Medicaid or the office that actually administers the program. No sales pitch buried in the middle."
         />
 
         <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24 lg:py-28">
