@@ -14,9 +14,9 @@ const townPages = site.towns.filter((t) => t.page);
 const TOWN_COPY: Record<string, { intro: string; local: string }> = {
   tupelo: {
     intro:
-      "Tupelo is where the agency is based, so it is where we can respond fastest, including on short notice.",
+      "Tupelo is where the agency is based, and we serve families in town and across Lee County.",
     local:
-      "As the largest city in the region, Tupelo is also where most families in the surrounding counties come for medical appointments. If your mother lives here, we can build the schedule around the days she has somewhere to be, so she is up, dressed, and ready when her lift arrives.",
+      "As the largest city in the region, Tupelo is also where most families in the surrounding counties come for medical appointments. If your family member lives here, we can build the schedule around the days they have somewhere to be, so they are up, dressed, and ready when their lift arrives.",
   },
   "new-albany": {
     intro:
@@ -70,7 +70,19 @@ const TOWN_COPY: Record<string, { intro: string; local: string }> = {
     intro:
       "Fulton is about twenty minutes east of Tupelo, and we serve families across Itawamba County.",
     local:
-      "Being this close to Tupelo means we can usually respond quickly here, including when a schedule has to change at short notice because someone has come home from the hospital or a family member has been called away.",
+      "Being this close to Tupelo makes it easy for us to stay close to the families we serve here, including when a schedule has to change because someone has come home from the hospital or a family member has been called away.",
+  },
+  ashland: {
+    intro:
+      "Ashland is about an hour northwest of Tupelo, and we serve families across Benton County.",
+    local:
+      "Benton County is small and spread out, and help can feel a long way off. Care at home closes that distance. The caregiver comes to the house, and when you call us you are talking to the owner.",
+  },
+  "calhoun-city": {
+    intro:
+      "Calhoun City is under an hour southwest of Tupelo, and we serve families across Calhoun County.",
+    local:
+      "A lot of families in Calhoun County are looking after someone on their own, with the nearest relative a county or two away. Regular help with bathing, meals, and the house is often what keeps that arrangement going.",
   },
   houston: {
     intro:
@@ -231,8 +243,9 @@ export default async function TownPage({
                 .
               </p>
               <p>
-                Not sure where to begin? Call us on {site.phone} and we will
-                tell you who to ring first and what to have ready. Or read{" "}
+                There is often a waiting list for the waiver, so the time to
+                start is now. Call us on {site.phone} and we will tell you who
+                to ring first and what to have ready. Or read{" "}
                 <Link
                   href="/guides/elderly-and-disabled-waiver-north-mississippi"
                   className="font-semibold text-pink underline decoration-pink-soft decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-pink"

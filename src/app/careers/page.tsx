@@ -51,7 +51,7 @@ export default function Careers() {
               <h2 className="text-[2.1rem] text-ink">What the work is</h2>
               <p>
                 Going into someone&rsquo;s home and helping them stay in it.
-                Bathing and dressing, meals, laundry,
+                Bathing and dressing, meals, laundry, errands,
                 company through a long afternoon. Some clients need a few hours
                 a week; some need daily help. Caregivers do not drive clients.
               </p>

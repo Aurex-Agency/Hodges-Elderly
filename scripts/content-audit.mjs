@@ -52,7 +52,7 @@ const MUST_LIST_COUNTIES = ["/", "/service-area", "/contact"];
 
 const RETIRED = {
   "/services/idd-and-mental-health-support": "/services",
-  "/services/errands-and-transportation": "/services",
+  "/services/errands-and-transportation": "/services/meals-and-homemaking",
   "/services/home-and-community-supports": "/services",
   "/services/supervised-living": "/services",
   "/services/behavioral-supervised-living": "/services",
@@ -95,6 +95,9 @@ for (let i = 0; i < urls.length; i++) {
   const text = textOf(await res.text());
 
   for (const re of BANNED) {
+    // The Medicaid answer on the Answers page says, in one line, that
+    // Medicare is a different program. Asked for by the client.
+    if (path === "/answers" && String(re) === "/medicare/i") continue;
     const m = text.match(re);
     if (m) {
       const at = Math.max(0, m.index - 50);

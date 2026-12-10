@@ -7,7 +7,7 @@ import { WHO_WE_SERVE, services, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Our Services",
   description:
-    "Personal care, companion care, meals and homemaking, and in-home respite for elderly and disabled adults across North Mississippi.",
+    "Personal care, companion care, meals, homemaking, errands, and in-home respite for elderly and disabled adults across North Mississippi.",
   alternates: { canonical: "/services" },
 };
 

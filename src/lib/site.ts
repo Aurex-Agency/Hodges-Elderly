@@ -57,8 +57,8 @@ export const site = {
    * order she gave them. */
   counties: [
     { name: "Alcorn", accent: "green", href: "/in-home-care/corinth" },
-    { name: "Benton", accent: "pink", href: "/service-area" },
-    { name: "Calhoun", accent: "spruce", href: "/service-area" },
+    { name: "Benton", accent: "pink", href: "/in-home-care/ashland" },
+    { name: "Calhoun", accent: "spruce", href: "/in-home-care/calhoun-city" },
     { name: "Chickasaw", accent: "clay", href: "/in-home-care/houston" },
     { name: "Itawamba", accent: "ochre", href: "/in-home-care/fulton" },
     { name: "Lafayette", accent: "wine", href: "/in-home-care/oxford" },
@@ -85,8 +85,8 @@ export const site = {
     { name: "Houston", slug: "houston", county: "Chickasaw", page: true },
     { name: "Okolona", slug: "okolona", county: "Chickasaw", page: false },
     { name: "Fulton", slug: "fulton", county: "Itawamba", page: true },
-    { name: "Calhoun City", slug: "calhoun-city", county: "Calhoun", page: false },
-    { name: "Ashland", slug: "ashland", county: "Benton", page: false },
+    { name: "Calhoun City", slug: "calhoun-city", county: "Calhoun", page: true },
+    { name: "Ashland", slug: "ashland", county: "Benton", page: true },
   ],
 
   /* Things that must NOT appear on the site. Kept here so nobody quietly
@@ -101,8 +101,11 @@ export const site = {
     "IDD, autism, mental health, or behavior support services",
     "supervised or supported living, or any residential service",
     "home and community supports",
+    /* Errands are back as of 2026-12-10. Caregivers run them alone. */
     "caregivers driving or transporting clients",
-    "Medicare coverage of any kind",
+    /* One exception, asked for 2026-12-10: the Medicaid answer on the
+     * Answers page says in one line that Medicare is a different program. */
+    "Medicare, other than the single line in the Medicaid FAQ",
     "long-term care insurance",
     "published rates or prices",
     "any other agency she has worked for",
@@ -110,26 +113,31 @@ export const site = {
 } as const;
 
 /* The three steps between "I should probably call someone" and someone
- * actually turning up. Families put this call off for months because they
+ * actually turning up.
+ *
+ * Reworded 2026-12-10 at the client's request: there is a long waiting
+ * list for the waiver, so the site must not promise that care starts in
+ * days. The message is "start the process now, and call us for help with
+ * it". She wants to be the people families ring about the waiver. Families put this call off for months because they
  * do not know what happens next, so the site says it plainly. */
 export const howItStarts = [
   {
     scene: "call" as const,
     accent: "pink",
-    title: "You call",
-    body: `You describe what is going on at home. ${site.firstName} asks what a normal day looks like and what has changed lately. No script, no pressure, and no obligation at the end of it.`,
+    title: "You call us first",
+    body: `You describe what is going on at home. ${site.firstName} asks what a normal day looks like and what has changed lately, and tells you where you stand with Medicaid. No script, no pressure, and no obligation at the end of it.`,
   },
   {
     scene: "visit" as const,
     accent: "spruce",
-    title: "We come to the house",
-    body: "We meet the person who needs care, in their own home, alongside whoever else in the family wants to be there. Together we work out the hours and the help that would actually make a difference.",
+    title: "We help you get the process moving",
+    body: "Care is paid for through the Medicaid waiver, and there is often a waiting list for it. So the time to start is now. We tell you who to call, what to have ready, and what happens at the assessment, and you can ring us with questions the whole way through.",
   },
   {
     scene: "care" as const,
     accent: "green",
     title: "Care begins",
-    body: "A caregiver starts on the schedule you agreed. If something is not working, you call and we change it. Needs shift over time and the schedule shifts with them.",
+    body: "Once the waiver is approved and you have chosen us, we meet your family member at home and a caregiver starts on the schedule in the plan of care. If something is not working, you call and we change it.",
   },
 ];
 
@@ -279,20 +287,21 @@ export const services = [
         a: "No. This is the everyday upkeep of a home: dishes, laundry, beds, bathrooms, kitchen, floors, and trash. It is not deep cleaning, yard work, or repairs.",
       },
       {
-        q: "Can the caregiver do the grocery shopping?",
-        a: "Yes, the caregiver can shop for groceries and put them away. Caregivers do not take clients along in the car.",
+        q: "Can the caregiver run errands?",
+        a: "Yes. The caregiver can shop for groceries, pick up a prescription, and take care of other errands. They go on their own. Caregivers do not take clients along in the car.",
       },
     ],
     photo: { src: "/photos/cooking-together.jpg", alt: "A caregiver stirs a pot on the stove and smiles at an older woman shelling peas at the kitchen table." },
     accent: "clay",
-    name: "Meals and homemaking",
+    name: "Meals, homemaking, and errands",
     blurb:
-      "Cooking, laundry, dishes, and keeping the house in the condition they always kept it themselves.",
+      "Cooking, laundry, dishes, errands, and keeping the house in the condition they always kept it themselves.",
     forWhom:
       "Someone whose house has quietly gotten away from them, and who would be embarrassed to have you notice.",
     includes: [
       "Cooking and preparing meals, including for specific diets",
       "Grocery shopping and putting it away",
+      "Pharmacy pickups and other errands",
       "Laundry, bed changing, and ironing",
       "Dishes, kitchen, and bathroom cleaning",
       "Tidying, sorting mail, and taking out the trash",
@@ -361,13 +370,18 @@ export type Service = (typeof services)[number];
 
 export const faqs = [
   {
-    q: "How quickly can you start?",
-    a: `Call ${site.phone} and ${site.firstName} will tell you honestly. For most families the first conversation happens the same day, and care can usually begin within a few days once we have met and agreed on a schedule.`,
+    q: "How soon can care start?",
+    a: `It depends on where you are with Medicaid. Care is paid for through the Elderly and Disabled Waiver, and there is often a waiting list for it, so the most useful thing you can do is start the process now. Call ${site.phone} and ${site.firstName} will tell you honestly where you stand and what to do first.`,
     group: "Getting started",
   },
   {
     q: "What happens on the first call?",
-    a: "You describe what is going on. We ask what a normal day looks like, what has changed recently, and what worries you most. If we are not the right fit, we will say so and point you somewhere else. Nobody is going to pressure you.",
+    a: "You describe what is going on. We ask what a normal day looks like, what has changed recently, and what worries you most. Then we tell you how the Medicaid waiver works, who to call, and what to have ready. If we are not the right fit, we will say so and point you somewhere else. Nobody is going to pressure you.",
+    group: "Getting started",
+  },
+  {
+    q: "Can you help us with the Medicaid waiver process?",
+    a: `Yes, and you do not have to be a client to ask. Families ring us all the time just to understand how the waiver works. We cannot decide who qualifies, because the Division of Medicaid does that, but we can explain each step, tell you which office covers your county, and help you get ready for the assessment. Call ${site.phone}.`,
     group: "Getting started",
   },
   {
@@ -386,13 +400,13 @@ export const faqs = [
     group: "Getting started",
   },
   {
-    q: "Who exactly is coming into my mother's home?",
-    a: `A caregiver ${site.firstName} has personally hired. This is a small local agency, not a franchise office assigning whoever is free. You will know who is coming, and if a caregiver is not the right match for your parent, tell us and we will change it.`,
+    q: "Who exactly is coming into my family member's home?",
+    a: `A caregiver ${site.firstName} has personally hired. This is a small local agency, not a franchise office assigning whoever is free. You will know who is coming, and if a caregiver is not the right match for your family member, tell us and we will change it.`,
     group: "Trust and safety",
   },
   {
     q: "What if they do not like the caregiver?",
-    a: "Say so. This happens and it is nobody's fault. Personalities either fit or they do not. We would far rather change a caregiver than have your parent dread the doorbell.",
+    a: "Say so. This happens and it is nobody's fault. Personalities either fit or they do not. We would far rather change a caregiver than have your family member dread the doorbell.",
     group: "Trust and safety",
   },
   {
@@ -407,8 +421,13 @@ export const faqs = [
     group: "What we do",
   },
   {
-    q: "Can a caregiver drive my mother to her appointments?",
-    a: "No. Our caregivers do not drive clients anywhere. What they can do is have her washed, dressed, fed, and ready at the door when whoever is taking her arrives.",
+    q: "Can a caregiver drive my family member to appointments?",
+    a: "No. Our caregivers do not drive clients anywhere. What they can do is have them washed, dressed, fed, and ready at the door when whoever is taking them arrives.",
+    group: "What we do",
+  },
+  {
+    q: "Do your caregivers run errands?",
+    a: "Yes. A caregiver can do the grocery shopping, pick up a prescription, and take care of other errands for the person they look after. They go on their own. They do not take clients along in the car.",
     group: "What we do",
   },
   {
@@ -427,11 +446,6 @@ export const faqs = [
     group: "What we do",
   },
   {
-    q: "How many hours do we have to book?",
-    a: "It depends on what they need. Some families start with a few hours a week for bathing and meals. Others need daily help or overnight cover. Start with what is actually a problem right now.",
-    group: "What we do",
-  },
-  {
     q: "Can the schedule change later?",
     a: "Yes, and it usually does. Needs increase, families travel, someone comes home from the hospital. Tell us and we adjust.",
     group: "What we do",
@@ -443,12 +457,12 @@ export const faqs = [
   },
   {
     q: "Does Medicaid pay for this?",
-    a: "Yes. We provide care through Mississippi Medicaid's Elderly and Disabled Waiver, which pays for help at home for people who qualify. Whether someone qualifies is decided by the Division of Medicaid, not by us, and we can walk you through how to apply.",
+    a: "Yes. We provide care through Mississippi Medicaid's Elderly and Disabled Waiver, which pays for help at home for people who qualify. Whether someone qualifies is decided by the Division of Medicaid, not by us, and we can walk you through how to apply. Medicare is a different program, and it does not pay for this kind of ongoing help at home.",
     group: "Paying for care",
   },
   {
-    q: "My mother already has Medicaid. Is she on the waiver?",
-    a: "Not automatically. Regular Medicaid and the Elderly and Disabled Waiver are two different things. The waiver has its own assessment, which looks at whether she needs the level of care a nursing home provides. Her case worker, or the regional office for her county, can tell you whether she has been assessed.",
+    q: "My family member already has Medicaid. Are they on the waiver?",
+    a: "Not automatically. Regular Medicaid and the Elderly and Disabled Waiver are two different things. The waiver has its own assessment, which looks at whether they need the level of care a nursing home provides. Their case worker, or the regional office for their county, can tell you whether they have been assessed.",
     group: "Paying for care",
   },
   {
@@ -458,7 +472,7 @@ export const faqs = [
   },
   {
     q: "How long does it take to be approved?",
-    a: "Nobody can honestly give you a date, because it depends on how quickly the Medicaid side clears and whether a place is available. Plan on weeks, not days, and start as early as you can.",
+    a: "Nobody can honestly give you a date, because it depends on how quickly the Medicaid side clears and how long the waiting list is at the time. It can be a long wait. That is the reason to start now, even if you are not sure you need help yet.",
     group: "Paying for care",
   },
   {
@@ -468,7 +482,7 @@ export const faqs = [
   },
   {
     q: "What if we are not on Medicaid yet?",
-    a: `Call ${site.phone} anyway. ${site.firstName} can tell you how the application works, who to ring first, and what to have ready.`,
+    a: `Call ${site.phone} anyway, and sooner is better, because the waiver often has a waiting list. ${site.firstName} can tell you how the application works, who to ring first, and what to have ready.`,
     group: "Paying for care",
   },
 ] as const;

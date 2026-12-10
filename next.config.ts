@@ -8,7 +8,7 @@ import type { NextConfig } from "next";
  * scripts/content-audit.mjs checks every entry here. */
 const RETIRED: Record<string, string> = {
   "/services/idd-and-mental-health-support": "/services",
-  "/services/errands-and-transportation": "/services",
+  "/services/errands-and-transportation": "/services/meals-and-homemaking",
   "/services/home-and-community-supports": "/services",
   "/services/supervised-living": "/services",
   "/services/behavioral-supervised-living": "/services",
