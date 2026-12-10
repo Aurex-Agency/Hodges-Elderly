@@ -7,7 +7,7 @@
  *
  * Every guide here answers a question people in these thirteen counties
  * genuinely type into Google, and every factual claim in one is sourced
- * to a primary source (Medicaid, the VA, MSDH, the planning and development districts) rather than
+ * to a primary source (Medicaid, MSDH, the planning and development districts) rather than
  * to another agency's marketing page.
  *
  * Dates are literal strings, not new Date(), so a rebuild never quietly
@@ -82,26 +82,6 @@ export const guides: Guide[] = [
       { label: "How care starts with us", href: "/contact" },
       { label: "Companion care", href: "/services/companion-care" },
       { label: "Respite for family", href: "/services/respite-for-family" },
-    ],
-  },
-  {
-    slug: "va-aid-and-attendance-for-in-home-care",
-    title: "VA Aid and Attendance, and how families use it to pay for care",
-    metaTitle: "VA Aid & Attendance for In-Home Care in Mississippi",
-    description:
-      "A monthly VA supplement wartime veterans and surviving spouses can put toward in-home care. Who qualifies, what it pays, and free help filing.",
-    dek: "It is one of the most underclaimed benefits in the country, and in a state with as many veterans as Mississippi that is a lot of families going without something already owed to them.",
-    category: "Paying for care",
-    published: "2026-08-25",
-    updated: "2026-12-09",
-    readMinutes: 7,
-    question:
-      "Can VA benefits pay for in-home care for a veteran or surviving spouse?",
-    accent: "wine",
-    related: [
-      { label: "Paying for care with Medicaid", href: "/paying-for-care" },
-      { label: "Personal care at home", href: "/services/personal-care" },
-      { label: "Contact us", href: "/contact" },
     ],
   },
   {

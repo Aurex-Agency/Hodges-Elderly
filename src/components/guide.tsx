@@ -193,7 +193,7 @@ export function Sources({
 }
 
 /* This is general information, not advice about a specific person's case,
- * and on Medicaid and VA topics that distinction matters legally as well
+ * and on Medicaid topics that distinction matters legally as well
  * as ethically. Said plainly rather than in small print. */
 export function NotAdvice({ children }: { children: React.ReactNode }) {
   return (
