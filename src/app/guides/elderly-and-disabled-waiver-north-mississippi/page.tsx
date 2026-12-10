@@ -274,9 +274,16 @@ export default function Page() {
       <P>
         That gap is the real problem for most families, because the reason
         they started the application is that something is already unsafe.
-        Start the Medicaid side as early as you can, and tell the case
-        worker plainly what is happening at home now, not what you expect
-        in six months.
+        There is often a waiting list for the waiver as well, and it can be
+        a long one. Start the Medicaid side as early as you can, and tell the
+        case worker plainly what is happening at home now, not what you
+        expect in six months.
+      </P>
+
+      <P>
+        You do not have to work this out alone. Call {site.phone} and we
+        will talk you through where to start, whether or not you ever
+        become a client of ours.
       </P>
 
       <H2>A common mix-up worth clearing up</H2>

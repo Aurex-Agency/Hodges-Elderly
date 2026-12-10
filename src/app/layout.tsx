@@ -85,7 +85,7 @@ export default function RootLayout({
               "@id": `${site.url}/#business`,
               name: site.name,
               description:
-                "Non-medical in-home care for elderly and disabled adults across thirteen counties in North Mississippi. Personal care, companion care, meals and homemaking, and in-home respite, paid for through Mississippi Medicaid's Elderly and Disabled Waiver.",
+                "Non-medical in-home care for elderly and disabled adults across thirteen counties in North Mississippi. Personal care, companion care, meals, homemaking, errands, and in-home respite, paid for through Mississippi Medicaid's Elderly and Disabled Waiver.",
               telephone: site.phone,
               email: site.email,
               url: site.url,

@@ -24,7 +24,7 @@ import {
 } from "@/lib/site";
 
 const STATS = [
-  { value: 8, suffix: "years", accent: "spruce", label: "of caregiving before she opened her own agency" },
+  { value: 14, suffix: "years", accent: "spruce", label: "of caregiving before she opened her own agency" },
   { value: countyCount, suffix: "counties", accent: "clay", label: "across North Mississippi, all locally served" },
   { value: null, suffix: "Founder-led", accent: "pink", label: `you talk to ${site.founder}, not a franchise office` },
 ];
@@ -186,8 +186,8 @@ export default function Home() {
               <p className="mt-4 max-w-2xl text-xl text-ink-soft">
                 We provide care through Mississippi Medicaid&rsquo;s Elderly
                 and Disabled Waiver, which pays for help at home for people
-                who qualify. If you have not applied yet, we can tell you
-                where to start.
+                who qualify. There is often a waiting list, so the time to
+                start is now. Call us and we will tell you what to do first.
               </p>
               <p className="mt-6">
                 <Link
@@ -296,7 +296,7 @@ export default function Home() {
                 her.
               </p>
               <p>
-                She went on to spend eight years as a caregiver. She opened
+                She went on to spend fourteen years as a caregiver. She opened
                 Hodges to do the work on her own terms:
                 compassion, dignity, and a genuine passion for serving others.
               </p>

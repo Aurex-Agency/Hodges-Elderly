@@ -56,18 +56,18 @@ export const site = {
   /* The thirteen counties the client listed by text on 2026-12-09, in the
    * order she gave them. */
   counties: [
-    { name: "Alcorn", accent: "green", href: "/service-area" },
-    { name: "Benton", accent: "pink", href: "/service-area" },
-    { name: "Calhoun", accent: "spruce", href: "/service-area" },
-    { name: "Chickasaw", accent: "clay", href: "/service-area" },
-    { name: "Itawamba", accent: "ochre", href: "/service-area" },
-    { name: "Lafayette", accent: "wine", href: "/service-area" },
+    { name: "Alcorn", accent: "green", href: "/in-home-care/corinth" },
+    { name: "Benton", accent: "pink", href: "/in-home-care/ashland" },
+    { name: "Calhoun", accent: "spruce", href: "/in-home-care/calhoun-city" },
+    { name: "Chickasaw", accent: "clay", href: "/in-home-care/houston" },
+    { name: "Itawamba", accent: "ochre", href: "/in-home-care/fulton" },
+    { name: "Lafayette", accent: "wine", href: "/in-home-care/oxford" },
     { name: "Lee", accent: "green", href: "/in-home-care/tupelo" },
-    { name: "Marshall", accent: "pink", href: "/service-area" },
-    { name: "Monroe", accent: "spruce", href: "/service-area" },
+    { name: "Marshall", accent: "pink", href: "/in-home-care/holly-springs" },
+    { name: "Monroe", accent: "spruce", href: "/in-home-care/amory" },
     { name: "Pontotoc", accent: "clay", href: "/in-home-care/pontotoc" },
-    { name: "Prentiss", accent: "ochre", href: "/service-area" },
-    { name: "Tippah", accent: "wine", href: "/service-area" },
+    { name: "Prentiss", accent: "ochre", href: "/in-home-care/booneville" },
+    { name: "Tippah", accent: "wine", href: "/in-home-care/ripley" },
     { name: "Union", accent: "green", href: "/in-home-care/new-albany" },
   ],
 
@@ -75,18 +75,18 @@ export const site = {
     { name: "Tupelo", slug: "tupelo", county: "Lee", page: true },
     { name: "New Albany", slug: "new-albany", county: "Union", page: true },
     { name: "Pontotoc", slug: "pontotoc", county: "Pontotoc", page: true },
-    { name: "Oxford", slug: "oxford", county: "Lafayette", page: false },
-    { name: "Corinth", slug: "corinth", county: "Alcorn", page: false },
-    { name: "Holly Springs", slug: "holly-springs", county: "Marshall", page: false },
-    { name: "Booneville", slug: "booneville", county: "Prentiss", page: false },
-    { name: "Ripley", slug: "ripley", county: "Tippah", page: false },
-    { name: "Amory", slug: "amory", county: "Monroe", page: false },
+    { name: "Oxford", slug: "oxford", county: "Lafayette", page: true },
+    { name: "Corinth", slug: "corinth", county: "Alcorn", page: true },
+    { name: "Holly Springs", slug: "holly-springs", county: "Marshall", page: true },
+    { name: "Booneville", slug: "booneville", county: "Prentiss", page: true },
+    { name: "Ripley", slug: "ripley", county: "Tippah", page: true },
+    { name: "Amory", slug: "amory", county: "Monroe", page: true },
     { name: "Aberdeen", slug: "aberdeen", county: "Monroe", page: false },
-    { name: "Houston", slug: "houston", county: "Chickasaw", page: false },
+    { name: "Houston", slug: "houston", county: "Chickasaw", page: true },
     { name: "Okolona", slug: "okolona", county: "Chickasaw", page: false },
-    { name: "Fulton", slug: "fulton", county: "Itawamba", page: false },
-    { name: "Calhoun City", slug: "calhoun-city", county: "Calhoun", page: false },
-    { name: "Ashland", slug: "ashland", county: "Benton", page: false },
+    { name: "Fulton", slug: "fulton", county: "Itawamba", page: true },
+    { name: "Calhoun City", slug: "calhoun-city", county: "Calhoun", page: true },
+    { name: "Ashland", slug: "ashland", county: "Benton", page: true },
   ],
 
   /* Things that must NOT appear on the site. Kept here so nobody quietly
@@ -101,8 +101,11 @@ export const site = {
     "IDD, autism, mental health, or behavior support services",
     "supervised or supported living, or any residential service",
     "home and community supports",
+    /* Errands are back as of 2026-12-10. Caregivers run them alone. */
     "caregivers driving or transporting clients",
-    "Medicare coverage of any kind",
+    /* One exception, asked for 2026-12-10: the Medicaid answer on the
+     * Answers page says in one line that Medicare is a different program. */
+    "Medicare, other than the single line in the Medicaid FAQ",
     "long-term care insurance",
     "published rates or prices",
     "any other agency she has worked for",
@@ -110,26 +113,31 @@ export const site = {
 } as const;
 
 /* The three steps between "I should probably call someone" and someone
- * actually turning up. Families put this call off for months because they
+ * actually turning up.
+ *
+ * Reworded 2026-12-10 at the client's request: there is a long waiting
+ * list for the waiver, so the site must not promise that care starts in
+ * days. The message is "start the process now, and call us for help with
+ * it". She wants to be the people families ring about the waiver. Families put this call off for months because they
  * do not know what happens next, so the site says it plainly. */
 export const howItStarts = [
   {
     scene: "call" as const,
     accent: "pink",
-    title: "You call",
-    body: `You describe what is going on at home. ${site.firstName} asks what a normal day looks like and what has changed lately. No script, no pressure, and no obligation at the end of it.`,
+    title: "You call us first",
+    body: `You describe what is going on at home. ${site.firstName} asks what a normal day looks like and what has changed lately, and tells you where you stand with Medicaid. No script, no pressure, and no obligation at the end of it.`,
   },
   {
     scene: "visit" as const,
     accent: "spruce",
-    title: "We come to the house",
-    body: "We meet the person who needs care, in their own home, alongside whoever else in the family wants to be there. Together we work out the hours and the help that would actually make a difference.",
+    title: "We help you get the process moving",
+    body: "Care is paid for through the Medicaid waiver, and there is often a waiting list for it. So the time to start is now. We tell you who to call, what to have ready, and what happens at the assessment, and you can ring us with questions the whole way through.",
   },
   {
     scene: "care" as const,
     accent: "green",
     title: "Care begins",
-    body: "A caregiver starts on the schedule you agreed. If something is not working, you call and we change it. Needs shift over time and the schedule shifts with them.",
+    body: "Once the waiver is approved and you have chosen us, we meet your family member at home and a caregiver starts on the schedule in the plan of care. If something is not working, you call and we change it.",
   },
 ];
 
@@ -156,6 +164,29 @@ export const PHOTOS = {
   },
 } as const;
 
+/* The regional office that runs Medicaid waiver case management for each
+ * county. Three Rivers' counties and numbers are from trpdd.com; Northeast
+ * Mississippi's counties and number are from its own contact page. */
+export const WAIVER_DISTRICTS = {
+  threeRivers: {
+    name: "Three Rivers Planning and Development District",
+    town: "Pontotoc",
+    phone: "662-489-2415",
+    counties: ["Calhoun", "Chickasaw", "Itawamba", "Lafayette", "Lee", "Monroe", "Pontotoc", "Union"],
+  },
+  northeast: {
+    name: "Northeast Mississippi Planning and Development District",
+    town: "Booneville",
+    phone: "662-728-6248",
+    counties: ["Alcorn", "Benton", "Marshall", "Prentiss", "Tippah"],
+  },
+} as const;
+
+export const waiverDistrictFor = (county: string) =>
+  (WAIVER_DISTRICTS.northeast.counties as readonly string[]).includes(county)
+    ? WAIVER_DISTRICTS.northeast
+    : WAIVER_DISTRICTS.threeRivers;
+
 export const countyNames = site.counties.map((c) => c.name);
 export const countyCount = site.counties.length;
 /* Spelled out, because the count appears mid-sentence all over the site.
@@ -180,6 +211,20 @@ export const NAV = [
 export const services = [
   {
     slug: "personal-care",
+    faqs: [
+      {
+        q: "Is personal care the same as nursing?",
+        a: "No. Personal care is hands-on help with bathing, dressing, grooming, and moving around safely. It does not include wound care, injections, or anything else that needs a nurse.",
+      },
+      {
+        q: "My father is embarrassed about needing help to bathe. How do you handle that?",
+        a: "Slowly, and on his terms. A good caregiver lets him do everything he can still do himself, keeps him covered, and does not make conversation out of it. Most people are far more comfortable by the second or third visit.",
+      },
+      {
+        q: "Does Medicaid cover personal care at home?",
+        a: "For people who qualify, yes. Personal care is one of the services under Mississippi Medicaid's Elderly and Disabled Waiver.",
+      },
+    ],
     photo: { src: "/photos/help-standing-with-a-walker.jpg", alt: "A caregiver steadies an older man by the arm as he stands up from his armchair with a walker." },
     accent: "pink",
     name: "Personal care",
@@ -199,6 +244,20 @@ export const services = [
   },
   {
     slug: "companion-care",
+    faqs: [
+      {
+        q: "What does a companion actually do all day?",
+        a: "Whatever an ordinary day would hold if they had company: talk, share a meal, play cards, watch a program together, sit on the porch. And notice how they are doing, which is the part families cannot do from a distance.",
+      },
+      {
+        q: "My mother says she does not need company. Is this worth it?",
+        a: "Often the people who say that are the ones who have stopped seeing anyone. Start with a short visit a couple of times a week and let her decide once she has met the person.",
+      },
+      {
+        q: "Will you tell us if something seems wrong?",
+        a: "Yes. If she seems confused, is not eating, or something in the house has changed, we call you.",
+      },
+    ],
     photo: { src: "/photos/cards-on-the-porch.jpg", alt: "An older man laughs over a hand of cards with a caregiver on a screened porch." },
     accent: "ochre",
     name: "Companion care",
@@ -218,16 +277,31 @@ export const services = [
   },
   {
     slug: "meals-and-homemaking",
+    faqs: [
+      {
+        q: "Can you cook for a particular diet?",
+        a: "Yes. Tell us what the doctor has asked for, such as low salt or soft food, and what they actually like to eat. Both matter.",
+      },
+      {
+        q: "Do you do heavy cleaning?",
+        a: "No. This is the everyday upkeep of a home: dishes, laundry, beds, bathrooms, kitchen, floors, and trash. It is not deep cleaning, yard work, or repairs.",
+      },
+      {
+        q: "Can the caregiver run errands?",
+        a: "Yes. The caregiver can shop for groceries, pick up a prescription, and take care of other errands. They go on their own. Caregivers do not take clients along in the car.",
+      },
+    ],
     photo: { src: "/photos/cooking-together.jpg", alt: "A caregiver stirs a pot on the stove and smiles at an older woman shelling peas at the kitchen table." },
     accent: "clay",
-    name: "Meals and homemaking",
+    name: "Meals, homemaking, and errands",
     blurb:
-      "Cooking, laundry, dishes, and keeping the house in the condition they always kept it themselves.",
+      "Cooking, laundry, dishes, errands, and keeping the house in the condition they always kept it themselves.",
     forWhom:
       "Someone whose house has quietly gotten away from them, and who would be embarrassed to have you notice.",
     includes: [
       "Cooking and preparing meals, including for specific diets",
       "Grocery shopping and putting it away",
+      "Pharmacy pickups and other errands",
       "Laundry, bed changing, and ironing",
       "Dishes, kitchen, and bathroom cleaning",
       "Tidying, sorting mail, and taking out the trash",
@@ -236,6 +310,20 @@ export const services = [
   },
   {
     slug: "respite-for-family",
+    faqs: [
+      {
+        q: "What is respite care?",
+        a: "It is cover for the family member who does the caring. A caregiver comes to the house and takes over for a few hours, a day, or longer, so you can work, rest, or be somewhere else without worrying.",
+      },
+      {
+        q: "How much notice do you need?",
+        a: "Regular hours are easiest to arrange, so call as soon as you know you want them. If something comes up suddenly, call anyway and we will tell you straight what we can do.",
+      },
+      {
+        q: "Does Medicaid cover respite?",
+        a: "In-home respite is one of the services listed under Mississippi Medicaid's Elderly and Disabled Waiver. How much is covered is set in the person's plan of care.",
+      },
+    ],
     photo: { src: "/photos/reading-aloud.jpg", alt: "A caregiver reads aloud to an older woman resting in a recliner under a crocheted blanket." },
     accent: "wine",
     name: "In-home respite",
@@ -254,7 +342,9 @@ export const services = [
 ] as const;
 
 /* Who she serves, as of 2026-12-09: elderly and disabled adults, and
- * nobody else. */
+ * nobody else. Veterans are listed because many of her clients are
+ * veterans, not because they are a separate group: they are elderly or
+ * disabled adults who may also have a VA benefit worth asking about. */
 export const WHO_WE_SERVE = [
   {
     id: "elderly",
@@ -268,19 +358,40 @@ export const WHO_WE_SERVE = [
     name: "Adults with disabilities",
     body: "Someone whose disability makes bathing, dressing, cooking, or keeping house hard to manage alone, and who would rather have help at home than move somewhere else to get it.",
   },
+  {
+    id: "veterans",
+    accent: "green",
+    name: "Veterans",
+    body: "North Mississippi has a lot of veterans, and many never claim benefits they have earned. We serve elderly and disabled veterans and their surviving spouses, and we will point you at the people who file those claims for free.",
+  },
 ] as const;
 
 export type Service = (typeof services)[number];
 
 export const faqs = [
   {
-    q: "How quickly can you start?",
-    a: `Call ${site.phone} and ${site.firstName} will tell you honestly. For most families the first conversation happens the same day, and care can usually begin within a few days once we have met and agreed on a schedule.`,
+    q: "How soon can care start?",
+    a: `It depends on where you are with Medicaid. Care is paid for through the Elderly and Disabled Waiver, and there is often a waiting list for it, so the most useful thing you can do is start the process now. Call ${site.phone} and ${site.firstName} will tell you honestly where you stand and what to do first.`,
     group: "Getting started",
   },
   {
     q: "What happens on the first call?",
-    a: "You describe what is going on. We ask what a normal day looks like, what has changed recently, and what worries you most. If we are not the right fit, we will say so and point you somewhere else. Nobody is going to pressure you.",
+    a: "You describe what is going on. We ask what a normal day looks like, what has changed recently, and what worries you most. Then we tell you how the Medicaid waiver works, who to call, and what to have ready. If we are not the right fit, we will say so and point you somewhere else. Nobody is going to pressure you.",
+    group: "Getting started",
+  },
+  {
+    q: "Can you help us with the Medicaid waiver process?",
+    a: `Yes, and you do not have to be a client to ask. Families ring us all the time just to understand how the waiver works. We cannot decide who qualifies, because the Division of Medicaid does that, but we can explain each step, tell you which office covers your county, and help you get ready for the assessment. Call ${site.phone}.`,
+    group: "Getting started",
+  },
+  {
+    q: "Which counties do you serve?",
+    a: `${countyNames.slice(0, -1).join(", ")}, and ${countyNames.at(-1)} counties, all in North Mississippi. If you are just outside one of them, call anyway and we will tell you honestly whether we can reach you.`,
+    group: "Getting started",
+  },
+  {
+    q: "Do we need a doctor's referral to call you?",
+    a: "No. Anyone can call, including a son or daughter who is only starting to look into it. If care is going to be paid for through the Medicaid waiver, there is an assessment as part of that process, and we can explain how it works.",
     group: "Getting started",
   },
   {
@@ -289,13 +400,13 @@ export const faqs = [
     group: "Getting started",
   },
   {
-    q: "Who exactly is coming into my mother's home?",
-    a: `A caregiver ${site.firstName} has personally hired. This is a small local agency, not a franchise office assigning whoever is free. You will know who is coming, and if a caregiver is not the right match for your parent, tell us and we will change it.`,
+    q: "Who exactly is coming into my family member's home?",
+    a: `A caregiver ${site.firstName} has personally hired. This is a small local agency, not a franchise office assigning whoever is free. You will know who is coming, and if a caregiver is not the right match for your family member, tell us and we will change it.`,
     group: "Trust and safety",
   },
   {
     q: "What if they do not like the caregiver?",
-    a: "Say so. This happens and it is nobody's fault. Personalities either fit or they do not. We would far rather change a caregiver than have your parent dread the doorbell.",
+    a: "Say so. This happens and it is nobody's fault. Personalities either fit or they do not. We would far rather change a caregiver than have your family member dread the doorbell.",
     group: "Trust and safety",
   },
   {
@@ -310,13 +421,28 @@ export const faqs = [
     group: "What we do",
   },
   {
-    q: "Can a caregiver drive my mother to her appointments?",
-    a: "No. Our caregivers do not drive clients anywhere. What they can do is have her washed, dressed, fed, and ready at the door when whoever is taking her arrives.",
+    q: "Can a caregiver drive my family member to appointments?",
+    a: "No. Our caregivers do not drive clients anywhere. What they can do is have them washed, dressed, fed, and ready at the door when whoever is taking them arrives.",
     group: "What we do",
   },
   {
-    q: "How many hours do we have to book?",
-    a: "It depends on what they need. Some families start with a few hours a week for bathing and meals. Others need daily help or overnight cover. Start with what is actually a problem right now.",
+    q: "Do your caregivers run errands?",
+    a: "Yes. A caregiver can do the grocery shopping, pick up a prescription, and take care of other errands for the person they look after. They go on their own. They do not take clients along in the car.",
+    group: "What we do",
+  },
+  {
+    q: "Do you give medications?",
+    a: "We remind. A caregiver can prompt someone to take what is already set out for them and tell you if a dose was missed. We do not administer medication, fill pill organizers from the bottles, or give injections. That is nursing, and it belongs with a nurse.",
+    group: "What we do",
+  },
+  {
+    q: "Can you help someone who uses a wheelchair or a walker?",
+    a: "Yes. Helping someone get safely in and out of bed, a chair, and the bathroom is a large part of personal care, and so is being close by when they are on their feet.",
+    group: "What we do",
+  },
+  {
+    q: "Will it be the same caregiver each time?",
+    a: "That is what we work toward, because a familiar face is half of what makes this work. When a regular caregiver is off, we tell you who is coming so that nobody opens the door to a stranger.",
     group: "What we do",
   },
   {
@@ -325,13 +451,38 @@ export const faqs = [
     group: "What we do",
   },
   {
+    q: "Do you work with veterans?",
+    a: "Yes. A lot of families here have a veteran or a surviving spouse who has never claimed a VA benefit they may be owed. We are not a VA provider and we do not file claims, but we will point you at the county veterans service officers who do it for free.",
+    group: "Paying for care",
+  },
+  {
     q: "Does Medicaid pay for this?",
-    a: "Yes. We provide care through Mississippi Medicaid's Elderly and Disabled Waiver, which pays for help at home for people who qualify. Whether someone qualifies is decided by the Division of Medicaid, not by us, and we can walk you through how to apply.",
+    a: "Yes. We provide care through Mississippi Medicaid's Elderly and Disabled Waiver, which pays for help at home for people who qualify. Whether someone qualifies is decided by the Division of Medicaid, not by us, and we can walk you through how to apply. Medicare is a different program, and it does not pay for this kind of ongoing help at home.",
+    group: "Paying for care",
+  },
+  {
+    q: "My family member already has Medicaid. Are they on the waiver?",
+    a: "Not automatically. Regular Medicaid and the Elderly and Disabled Waiver are two different things. The waiver has its own assessment, which looks at whether they need the level of care a nursing home provides. Their case worker, or the regional office for their county, can tell you whether they have been assessed.",
+    group: "Paying for care",
+  },
+  {
+    q: "Who do we call to apply for the waiver?",
+    a: "Mississippi Access to Care on 1-844-822-4622, or the regional office for the county the person lives in. For most of our counties that is Three Rivers Planning and Development District on 662-489-2415. For Alcorn, Benton, Marshall, Prentiss, and Tippah it is Northeast Mississippi Planning and Development District on 662-728-6248.",
+    group: "Paying for care",
+  },
+  {
+    q: "How long does it take to be approved?",
+    a: "Nobody can honestly give you a date, because it depends on how quickly the Medicaid side clears and how long the waiting list is at the time. It can be a long wait. That is the reason to start now, even if you are not sure you need help yet.",
+    group: "Paying for care",
+  },
+  {
+    q: "Can we choose which agency provides the care?",
+    a: `Yes. Once there is a plan of care, the family chooses the provider. Tell your case manager you want ${site.name}, or call us and we will tell you what to ask for.`,
     group: "Paying for care",
   },
   {
     q: "What if we are not on Medicaid yet?",
-    a: `Call ${site.phone} anyway. ${site.firstName} can tell you how the application works, who to ring first, and what to have ready.`,
+    a: `Call ${site.phone} anyway, and sooner is better, because the waiver often has a waiting list. ${site.firstName} can tell you how the application works, who to ring first, and what to have ready.`,
     group: "Paying for care",
   },
 ] as const;

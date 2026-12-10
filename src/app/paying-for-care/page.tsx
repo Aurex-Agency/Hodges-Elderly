@@ -91,17 +91,30 @@ export default function PayingForCare() {
 
         <section className="border-y border-rule bg-mist/65">
           <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
-            <h2 className="text-[2.1rem]">Not on Medicaid yet?</h2>
+            <h2 className="text-[2.1rem]">Start now, and call us first</h2>
             <div className="mt-6 space-y-7 text-xl text-ink-soft">
               <p>
-                Call us anyway. {site.firstName} can tell you how the
-                application works, who to ring first, and what to have ready.
-                The process runs through the Mississippi Division of Medicaid
-                and takes time, so the sooner someone starts it, the better.
+                There is often a long waiting list for the waiver, so the
+                best time to start is before you are desperate for the help.
+                You do not have to work it out alone. Call us, whether or not
+                you are on Medicaid yet, and {site.firstName} will tell you
+                how the application works, who to ring first, and what to
+                have ready for the assessment.
               </p>
               <p>
                 If we are not the right agency for your situation, we will say
                 so.
+              </p>
+              <p>
+                If there is military service in the family, there may also be
+                a VA benefit worth asking about. Our guide to{" "}
+                <Link
+                  href="/guides/va-aid-and-attendance-for-in-home-care"
+                  className={linkClass}
+                >
+                  VA Aid and Attendance
+                </Link>{" "}
+                explains who qualifies and who files the claim for free.
               </p>
               <div>
                 <CallButton />

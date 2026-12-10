@@ -151,6 +151,8 @@ export function ClosingCta({
 }
 
 export function Footer() {
+  /* Every county has a page. Listed in full, by town name only, in two
+   * columns so the footer does not grow a column of thirteen long lines. */
   const townPages = site.towns.filter((t) => t.page);
 
   return (
@@ -182,19 +184,19 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="font-display text-xl font-semibold text-ink">Where we go</h2>
-          <ul className="mt-4 space-y-2.5">
+          <h2 className="font-display text-xl font-semibold text-ink">In-home care in</h2>
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
             {townPages.map((t) => (
               <li key={t.name}>
                 <Link
                   href={`/in-home-care/${t.slug}`}
                   className="text-lg text-ink-soft transition-colors duration-200 hover:text-pink"
                 >
-                  In-home care in {t.name}
+                  {t.name}
                 </Link>
               </li>
             ))}
-            <li>
+            <li className="col-span-2">
               <Link
                 href="/service-area"
                 className="text-lg text-ink-soft transition-colors duration-200 hover:text-pink"
