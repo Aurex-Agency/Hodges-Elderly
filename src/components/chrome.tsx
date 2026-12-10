@@ -263,6 +263,16 @@ export function Footer() {
                 Work with us
               </Link>
             </li>
+            <li>
+              <a
+                href={site.googleReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink transition-colors duration-200 hover:text-pink"
+              >
+                Leave us a Google review
+              </a>
+            </li>
           </ul>
         </div>
         </div>

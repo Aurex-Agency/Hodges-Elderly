@@ -14,6 +14,7 @@ const RETIRED: Record<string, string> = {
   "/services/behavioral-supervised-living": "/services",
   "/services/behavior-support": "/services",
   "/guides/what-in-home-care-costs-in-mississippi": "/paying-for-care",
+  "/guides/va-aid-and-attendance-for-in-home-care": "/paying-for-care",
 };
 
 const nextConfig: NextConfig = {

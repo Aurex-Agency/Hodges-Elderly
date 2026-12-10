@@ -33,15 +33,15 @@ const BANNED = [
   /hourly rate/i,
   /our rates/i,
   /\bseven\b/i,
+  /veteran/i,
+  /\bVA\b/,
+  /aid and attendance/i,
 ];
 /* A dollar figure anywhere is treated as a price, except in the waiver
- * guide and the VA guide, where the figures are the programs' own limits
- * and benefit amounts. */
+ * guide, where the figures are the program's own limits. */
 const PRICE = /\$\s?\d[\d,]{1,}/;
 const PRICE_EXEMPT = [
   "/guides/elderly-and-disabled-waiver-north-mississippi",
-  // VA pension amounts, not prices.
-  "/guides/va-aid-and-attendance-for-in-home-care",
 ];
 
 const COUNTIES = [
@@ -58,6 +58,7 @@ const RETIRED = {
   "/services/behavioral-supervised-living": "/services",
   "/services/behavior-support": "/services",
   "/guides/what-in-home-care-costs-in-mississippi": "/paying-for-care",
+  "/guides/va-aid-and-attendance-for-in-home-care": "/paying-for-care",
 };
 
 /* The raw HTML is searched as it is, tags and all, so that meta content,

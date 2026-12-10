@@ -40,6 +40,12 @@ export const site = {
 
   email: "admin@hodgeselderlyanddisable.com",
 
+  /* Google Business Profile. The review link opens Google's own
+   * "write a review" box for this place. */
+  googlePlaceId: "ChIJTYc51yZNh4gR_trpqHmeaP0",
+  googleReviewUrl:
+    "https://search.google.com/local/writereview?placeid=ChIJTYc51yZNh4gR_trpqHmeaP0",
+
   // From NPPES. TODO(client): confirm this address should be published.
   address: {
     street: "3166 W Jackson St, Suite 3",
@@ -107,6 +113,8 @@ export const site = {
      * Answers page says in one line that Medicare is a different program. */
     "Medicare, other than the single line in the Medicaid FAQ",
     "long-term care insurance",
+    /* Taken out 2026-12-10 at the owner's request. */
+    "veterans or VA benefits",
     "published rates or prices",
     "any other agency she has worked for",
   ],
@@ -341,10 +349,7 @@ export const services = [
   },
 ] as const;
 
-/* Who she serves, as of 2026-12-09: elderly and disabled adults, and
- * nobody else. Veterans are listed because many of her clients are
- * veterans, not because they are a separate group: they are elderly or
- * disabled adults who may also have a VA benefit worth asking about. */
+/* Who she serves: elderly and disabled adults, and nobody else. */
 export const WHO_WE_SERVE = [
   {
     id: "elderly",
@@ -357,12 +362,6 @@ export const WHO_WE_SERVE = [
     accent: "spruce",
     name: "Adults with disabilities",
     body: "Someone whose disability makes bathing, dressing, cooking, or keeping house hard to manage alone, and who would rather have help at home than move somewhere else to get it.",
-  },
-  {
-    id: "veterans",
-    accent: "green",
-    name: "Veterans",
-    body: "North Mississippi has a lot of veterans, and many never claim benefits they have earned. We serve elderly and disabled veterans and their surviving spouses, and we will point you at the people who file those claims for free.",
   },
 ] as const;
 
@@ -449,11 +448,6 @@ export const faqs = [
     q: "Can the schedule change later?",
     a: "Yes, and it usually does. Needs increase, families travel, someone comes home from the hospital. Tell us and we adjust.",
     group: "What we do",
-  },
-  {
-    q: "Do you work with veterans?",
-    a: "Yes. A lot of families here have a veteran or a surviving spouse who has never claimed a VA benefit they may be owed. We are not a VA provider and we do not file claims, but we will point you at the county veterans service officers who do it for free.",
-    group: "Paying for care",
   },
   {
     q: "Does Medicaid pay for this?",

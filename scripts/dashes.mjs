@@ -18,8 +18,7 @@ const ROUTES = ["/", "/about", "/services", "/service-area", "/paying-for-care",
   ...["what-in-home-care-costs-in-mississippi",
       "elderly-and-disabled-waiver-north-mississippi",
       "home-health-vs-in-home-care",
-      "signs-a-parent-needs-help-at-home",
-      "va-aid-and-attendance-for-in-home-care"]
+      "signs-a-parent-needs-help-at-home"]
     .map((g) => `/guides/${g}`)];
 
 const RANGE = /\d\s*–\s*\d/;
